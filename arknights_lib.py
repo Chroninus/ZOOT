@@ -2333,7 +2333,70 @@ def _music_root() -> Optional[Path]:
     return root if root.exists() else None
 
 
-def _event_for_folder(folder: str, activities: dict[str, dict]) -> Optional[dict]:
+_SHARED_MUSIC_FOLDERS = frozenset(
+    {"avg", "obt", "external", "static", "ui", "general", "title", "misc", "beta1_180603", "beta2_180603", "beta3_181101"}
+)
+
+
+def _load_audio_folder_event_map(activities: dict[str, dict]) -> dict[str, str]:
+    """Infer folder -> activityId aliases from ``audio_data.json`` ``bgmBanks``.
+
+    When Hypergryph places an event's BGM in a differently-named subfolder,
+    the bank name (e.g. ``sys.ON_ACTIVITY_LOADED.<actId>`` or
+    ``battle.ON_GAME_READY.<actId>_...``) still references the real activityId.
+    """
+    doc = _read_json(CACHE / "gamedata" / "audio_data.json", {})
+    if not isinstance(doc, dict) or not activities:
+        return {}
+    act_ids_low = {aid.lower(): aid for aid in activities}
+    mapping: dict[str, str] = {}
+    for bank in doc.get("bgmBanks") or []:
+        if not isinstance(bank, dict):
+            continue
+        bname = str(bank.get("name") or "").strip().lower()
+        if not bname:
+            continue
+        # Find an activityId token embedded in the bank name
+        matched_act = None
+        for token in re.split(r"[.\s]+", bname):
+            if token in act_ids_low:
+                matched_act = act_ids_low[token]
+                break
+            # e.g. act55side_1 -> act55side
+            head = token.split("_", 1)[0]
+            if head in act_ids_low:
+                matched_act = act_ids_low[head]
+                break
+        if not matched_act:
+            continue
+        for key in ("intro", "loop"):
+            asset = str(bank.get(key) or "").strip().replace("\\", "/")
+            low_asset = asset.lower()
+            marker = "audio/sound_beta_2/music/"
+            if marker not in low_asset:
+                continue
+            sub = low_asset.split(marker, 1)[1]
+            parts = sub.split("/")
+            if len(parts) < 2:
+                continue
+            folder = parts[0]
+            if (
+                folder
+                and folder != matched_act.lower()
+                and folder not in act_ids_low
+                and folder not in _SHARED_MUSIC_FOLDERS
+                and folder not in _SYNTHETIC_EVENTS
+                and folder not in mapping
+            ):
+                mapping[folder] = matched_act
+    return mapping
+
+
+def _event_for_folder(
+    folder: str,
+    activities: dict[str, dict],
+    extra_aliases: Optional[dict[str, str]] = None,
+) -> Optional[dict]:
     if folder in _SYNTHETIC_EVENTS:
         info = _SYNTHETIC_EVENTS[folder]
         return {
@@ -2345,18 +2408,20 @@ def _event_for_folder(folder: str, activities: dict[str, dict]) -> Optional[dict
         }
     target = folder
     if target not in activities:
-        alias = _FOLDER_EVENT_ALIASES.get(folder)
+        alias = _FOLDER_EVENT_ALIASES.get(folder) or (extra_aliases or {}).get(folder.lower())
         if alias and alias in activities:
             target = alias
         else:
-            # Music folders append a stage suffix (act13d0d0 -> act13d0).
-            # Only accept a candidate that is a real activity id.
-            candidate = folder
-            while re.search(r"d\d$", candidate):
-                candidate = candidate[:-2]
-                if candidate in activities:
-                    target = candidate
-                    break
+            # Strip stage/variant suffixes (act13d0d0 -> act13d0, actXXside_2 -> actXXside)
+            candidate = re.sub(r"_(?:\d+|b\d*|ex|boss|extra)$", "", folder, flags=re.IGNORECASE)
+            if candidate in activities:
+                target = candidate
+            else:
+                while re.search(r"d\d$", candidate):
+                    candidate = candidate[:-2]
+                    if candidate in activities:
+                        target = candidate
+                        break
     info = activities.get(target)
     if not info:
         return None
@@ -2626,10 +2691,11 @@ def _music_index() -> list[dict]:
         folder: _folder_boss_bases(bases) for folder, bases in bases_by_folder.items()
     }
     overrides = _load_music_role_overrides()
+    extra_aliases = _load_audio_folder_event_map(activities)
 
     rows: list[dict] = []
     for rel, is_local, folder, base in parsed_items:
-        event = _event_for_folder(folder, activities)
+        event = _event_for_folder(folder, activities, extra_aliases=extra_aliases)
         start = event["start"] if event else 0
         event_name = event["name"] if event else folder
         ev_type = event["type"] if event else ""
@@ -2882,7 +2948,6 @@ def art_entries() -> list[dict]:
                 if str(d).strip()
             ]
             v_artist = ", ".join(dict.fromkeys(v_drawers)) if v_drawers else base_artist
-            v_dyn_id = str((v_skin or {}).get("dynIllustId") or "").strip() if variant == "e2" else ""
             entries.append(
                 {
                     "id": f"{char_id}|{variant}|",
@@ -2895,7 +2960,6 @@ def art_entries() -> list[dict]:
                     "variant": variant,
                     "skinId": "",
                     "skinKey": f"{char_id}#{variant}",
-                    "dynIllustId": v_dyn_id,
                     "label": label,
                     "skinName": "",
                     "skinGroupName": "",
@@ -2907,31 +2971,6 @@ def art_entries() -> list[dict]:
                     "prefixes": [char_id + suffix],
                 }
             )
-            if v_dyn_id:
-                entries.append(
-                    {
-                        "id": f"{char_id}|l2d|{v_dyn_id}",
-                        "charId": char_id,
-                        "charName": op["name"],
-                        "charNameZh": op.get("nameZh") or op["name"],
-                        "stars": op["stars"],
-                        "profession": op["profession"],
-                        "kind": "l2d",
-                        "variant": "e2",
-                        "skinId": "",
-                        "skinKey": f"{char_id}#2",
-                        "dynIllustId": v_dyn_id,
-                        "label": "Elite 2 · Live2D",
-                        "skinName": "",
-                        "skinGroupName": "",
-                        "artist": v_artist,
-                        "date": release["timestamp"] or 0,
-                        "dateText": release["date"],
-                        "patch": release["patch"],
-                        "bundles": [f"arts/dynchars/{v_dyn_id.lower()}.ab"],
-                        "prefixes": [char_id + "_2"],
-                    }
-                )
         entries.append(
             {
                 "id": f"{char_id}|chibi|",
@@ -2980,7 +3019,6 @@ def art_entries() -> list[dict]:
         get_time = display.get("getTime") or 0
         date_ts = get_time or op["release"]["timestamp"] or 0
         prefix = f"{char_id}_{skin_id.replace('@', '_')}"
-        s_dyn_id = str(skin.get("dynIllustId") or "").strip()
         entries.append(
             {
                 "id": f"{char_id}|skin|{skin_id}",
@@ -2993,7 +3031,6 @@ def art_entries() -> list[dict]:
                 "variant": "skin",
                 "skinId": skin_id,
                 "skinKey": skin_key,
-                "dynIllustId": s_dyn_id,
                 "label": skin_name,
                 "skinName": skin_name,
                 "skinGroupName": group_name,
@@ -3005,31 +3042,6 @@ def art_entries() -> list[dict]:
                 "prefixes": [prefix],
             }
         )
-        if s_dyn_id:
-            entries.append(
-                {
-                    "id": f"{char_id}|l2d|{s_dyn_id}",
-                    "charId": char_id,
-                    "charName": op["name"],
-                    "charNameZh": op.get("nameZh") or op["name"],
-                    "stars": op["stars"],
-                    "profession": op["profession"],
-                    "kind": "l2d",
-                    "variant": "skin",
-                    "skinId": skin_id,
-                    "skinKey": skin_key,
-                    "dynIllustId": s_dyn_id,
-                    "label": f"{skin_name} · Live2D",
-                    "skinName": skin_name,
-                    "skinGroupName": group_name,
-                    "artist": s_artist,
-                    "date": date_ts,
-                    "dateText": _fmt_date(date_ts),
-                    "patch": _fmt_date(get_time) if get_time else op["release"]["patch"],
-                    "bundles": [f"arts/dynchars/{s_dyn_id.lower()}.ab"],
-                    "prefixes": [prefix],
-                }
-            )
 
     entries.sort(
         key=lambda e: (
@@ -3183,7 +3195,7 @@ def resolve_art(char_id: str, variant: str, skin_id: str = "", allow_remote: boo
 
 
 _OPERATOR_ART_FIELDS = (
-    "id", "charId", "charName", "kind", "variant", "skinId", "dynIllustId",
+    "id", "charId", "charName", "kind", "variant", "skinId",
     "label", "skinName", "skinGroupName", "dateText", "patch",
 )
 
@@ -4770,7 +4782,6 @@ def _extract_spine_from_bundle(
     rel: str,
     char_id: str,
     allow_remote: bool = False,
-    is_l2d: bool = False,
 ) -> list[dict]:
     path = find_bundle(rel, allow_remote=allow_remote)
     if not path or not path.is_file():
@@ -4857,10 +4868,7 @@ def _extract_spine_from_bundle(
             if not pages:
                 continue
 
-            if is_l2d:
-                mode, label = "l2d", "Live2D Illustration"
-            else:
-                mode, label = _detect_spine_mode(sk["cdir"], sk["stem"])
+            mode, label = _detect_spine_mode(sk["cdir"], sk["stem"])
             model_id = f"{mode}_{_sha1(rel, sk['cdir'], sk['stem'], mtime)[:10]}"
             out_dir = CACHE / "spine" / safe_dir_key / model_id
             out_dir.mkdir(parents=True, exist_ok=True)
@@ -4913,7 +4921,6 @@ def _extract_spine_from_bundle(
                     "charId": char_id,
                     "label": label,
                     "mode": mode,
-                    "isL2d": bool(is_l2d),
                     "stem": sk["stem"],
                     "bundle": rel,
                     "skel": skel_fname,
@@ -4962,56 +4969,6 @@ def list_spine_models(char_id: str) -> list[dict]:
     order = {"front": 0, "build": 1, "back": 2}
     models.sort(key=lambda m: ("skin" in m["label"].lower(), order.get(m["mode"], 9), m["label"]))
     return models
-
-
-def list_l2d_models(dyn_id: str) -> list[dict]:
-    """Extract and list Spine 3.8 Live2D Dynamic Art models for ``dyn_id``."""
-    raw = str(dyn_id or "").strip()
-    if not raw:
-        return []
-    low_target = raw.lower()
-    short_target = low_target[len("dyn_illust_") :] if low_target.startswith("dyn_illust_") else low_target
-    norm_target = low_target.replace("#", "_")
-    norm_short = short_target.replace("#", "_")
-
-    exact_hits: list[str] = []
-    dyn_hits: list[str] = []
-
-    def _consider(rel: str) -> None:
-        if not rel.endswith(".ab"):
-            return
-        low_rel = rel.lower()
-        stem = Path(_strip_bundle_hash(low_rel)).stem
-        if stem in (low_target, norm_target) or low_target in low_rel or norm_target in low_rel:
-            if rel not in exact_hits:
-                exact_hits.append(rel)
-            return
-        if "dyn" in low_rel and (stem in (short_target, norm_short) or short_target in low_rel or norm_short in low_rel):
-            if rel not in dyn_hits:
-                dyn_hits.append(rel)
-
-    for rel in _file_index.all():
-        _consider(rel)
-
-    if on_demand_enabled() and client_platform() == "Android":
-        rm = _remote_manifest()
-        if rm:
-            for rem_rel in rm.ab_by_name:
-                _consider(rem_rel)
-
-    candidates = exact_hits + [r for r in dyn_hits if r not in exact_hits]
-    if not candidates:
-        candidates = [
-            f"dynchars/{low_target}.ab",
-            f"arts/dynchars/{low_target}.ab",
-            f"arts/dynchararts/{low_target}.ab",
-        ]
-
-    for rel in candidates:
-        models = _extract_spine_from_bundle(rel, f"l2d_{low_target}", allow_remote=True, is_l2d=True)
-        if models:
-            return models
-    return []
 
 
 def spine_asset_path(char_id: str, model_id: str, filename: str) -> Optional[Path]:

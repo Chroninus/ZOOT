@@ -222,7 +222,7 @@ function artThumbUrl(entry, size = 420) {
     return '/api/cg/thumb?' + params.toString();
   }
   const params = new URLSearchParams({ char: entry.charId, variant: entry.variant, size: String(size) });
-  if ((entry.kind === 'skin' || entry.kind === 'l2d') && entry.skinId) params.set('skin', entry.skinId);
+  if (entry.kind === 'skin' && entry.skinId) params.set('skin', entry.skinId);
   return '/api/art/thumb?' + params.toString();
 }
 
@@ -233,17 +233,16 @@ function artFullUrl(entry, download = false) {
     return '/api/cg/full?' + params.toString();
   }
   const params = new URLSearchParams({ char: entry.charId, variant: entry.variant });
-  if ((entry.kind === 'skin' || entry.kind === 'l2d') && entry.skinId) params.set('skin', entry.skinId);
+  if (entry.kind === 'skin' && entry.skinId) params.set('skin', entry.skinId);
   if (download) params.set('download', 'true');
   return '/api/art/full?' + params.toString();
 }
 
 function artKindLabel(entry) {
-  if (entry.kind === 'l2d') return '✦ Live2D';
-  if (entry.kind === 'skin') return entry.dynIllustId ? 'Skin · ✦ L2D' : 'Skin';
+  if (entry.kind === 'skin') return 'Skin';
   if (entry.kind === 'cg') return 'Event CG';
   if (entry.kind === 'chibi') return 'Chibi Spine';
-  if (entry.variant === 'e2' || entry.variant === 'e2b') return entry.dynIllustId ? 'Elite 2 · ✦ L2D' : 'Elite 2';
+  if (entry.variant === 'e2' || entry.variant === 'e2b') return 'Elite 2';
   if (entry.variant === 'e1' || entry.variant === 'e1b') return 'Base Art';
   return 'Base Art';
 }
@@ -1633,12 +1632,11 @@ function populateArtDropdowns() {
 function artSectionAllows(entry) {
   if (state.artSection === 'e2') return entry.kind === 'default' && entry.variant === 'e2' && (entry.stars || 0) >= 4;
   if (state.artSection === 'skins') return entry.kind === 'skin';
-  if (state.artSection === 'l2d') return entry.kind === 'l2d';
   if (state.artSection === 'cg') return entry.kind === 'cg';
   if (state.artSection === 'base') return entry.kind === 'default' && entry.variant === 'e1';
   if (state.artSection === 'chibi') return entry.kind === 'chibi';
-  // 'all': skip internal duplicate background layers e1b/e2b, raw chibi sheets, and duplicate l2d cards
-  if (entry.kind === 'chibi' || entry.kind === 'l2d') return false;
+  // 'all': skip internal duplicate background layers e1b/e2b and raw chibi sheets
+  if (entry.kind === 'chibi') return false;
   if (entry.kind === 'default' && (entry.variant === 'e1b' || entry.variant === 'e2b')) return false;
   if (entry.kind === 'default' && entry.variant === 'e2' && (entry.stars || 0) < 4) return false;
   return true;
@@ -1702,11 +1700,11 @@ function filterArt() {
 
 function artCard(entry) {
   const badge = artKindLabel(entry);
-  const badgeCls = entry.kind === 'l2d' ? 'l2d' : entry.kind === 'skin' ? 'skin' : entry.kind === 'cg' ? 'cg' : entry.kind === 'chibi' ? 'chibi' : (entry.variant === 'e2' ? 'e2' : '');
+  const badgeCls = entry.kind === 'skin' ? 'skin' : entry.kind === 'cg' ? 'cg' : entry.kind === 'chibi' ? 'chibi' : (entry.variant === 'e2' ? 'e2' : '');
   const opName = state.lang === 'zh' ? (entry.charNameZh || entry.charName) : entry.charName;
   const title = entry.kind === 'cg'
     ? entry.label
-    : ((entry.kind === 'skin' || entry.kind === 'l2d') ? `${opName} · ${entry.skinName || entry.label}` : opName);
+    : (entry.kind === 'skin' ? `${opName} · ${entry.label}` : opName);
   const subLeft = entry.kind === 'skin'
     ? [entry.skinGroupName, entry.artist].filter(Boolean).join(' · ')
     : (entry.kind === 'cg' ? entry.charName : (entry.artist || badge));
@@ -1795,14 +1793,6 @@ function openLightbox(entry, list = null) {
     idx >= 0 ? `${idx + 1} / ${listRef.length}` : '',
   ].filter(Boolean);
   $('#lbSub').textContent = metaParts.join(' · ');
-
-  const l2dBtn = $('#lbPlayL2d');
-  if (l2dBtn) {
-    l2dBtn.classList.toggle('hidden', !entry.dynIllustId);
-    l2dBtn.dataset.dynId = entry.dynIllustId || '';
-    l2dBtn.dataset.charId = entry.charId || '';
-    l2dBtn.dataset.title = `${opName} · ${entry.skinName || entry.label}`;
-  }
 
   const openOpBtn = $('#lbOpenOp');
   openOpBtn.classList.toggle('hidden', !entry.charId);
@@ -2551,11 +2541,6 @@ function wireEvents() {
       openSpineViewer(entry.charId, opName);
       return;
     }
-    if (entry.kind === 'l2d' && entry.dynIllustId) {
-      const opName = state.lang === 'zh' ? (entry.charNameZh || entry.charName) : entry.charName;
-      openL2dViewer(entry.dynIllustId, entry.charId, `${opName} · ${entry.skinName || entry.label}`);
-      return;
-    }
     openLightbox(entry, state.artList);
   });
   $('#artGrid').addEventListener('contextmenu', (ev) => {
@@ -2582,13 +2567,6 @@ function wireEvents() {
   $('#lbZoomReset').addEventListener('click', () => {
     state.lbZoom = { scale: 1, x: 0, y: 0 };
     applyTransform($('#lbImage'), state.lbZoom, $('#lbZoomReset'));
-  });
-  $('#lbPlayL2d').addEventListener('click', (ev) => {
-    const btn = ev.currentTarget;
-    const dynId = btn.dataset.dynId;
-    if (!dynId) return;
-    closeLightbox();
-    openL2dViewer(dynId, btn.dataset.charId || '', btn.dataset.title || dynId);
   });
   $('#lbOpenOp').addEventListener('click', (ev) => {
     const charId = ev.currentTarget.dataset.charId;
@@ -2932,6 +2910,7 @@ function stopSpineLoop() {
 
 function disposeSpineAssets() {
   stopSpineLoop();
+  spineCtx.layers = [];
   spineCtx.skeleton = null;
   spineCtx.animState = null;
   if (spineCtx.assetManager) {
@@ -2968,10 +2947,20 @@ function pickDefaultSpineAnim(names) {
 }
 
 function playSpineAnimation(name) {
-  if (!spineCtx.animState || !name) return;
+  const layers = spineCtx.layers || [];
+  if (!layers.length || !name) return;
   spineCtx.activeAnim = name;
-  spineCtx.skeleton.setToSetupPose();
-  spineCtx.animState.setAnimation(0, name, spineCtx.loop);
+  const lowName = name.toLowerCase();
+  layers.forEach((layer) => {
+    const anims = (layer.skeleton.data && layer.skeleton.data.animations) || [];
+    const hit = anims.find((a) => a.name.toLowerCase() === lowName)
+      || anims.find((a) => a.name.toLowerCase() === 'idle' || a.name.toLowerCase() === 'relax')
+      || anims[0];
+    if (hit) {
+      layer.skeleton.setToSetupPose();
+      layer.animState.setAnimation(0, hit.name, spineCtx.loop);
+    }
+  });
   $$('#spineAnimList .spine-anim-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.anim === name);
   });
@@ -2997,7 +2986,8 @@ function renderSpineFrame(now) {
   const dt = spineCtx.lastTime ? Math.min(0.05, (now - spineCtx.lastTime) / 1000) : 0;
   spineCtx.lastTime = now;
 
-  if (spineCtx.viewMode === 'spine' && spineCtx.gl && spineCtx.skeleton && spineCtx.animState) {
+  const layers = spineCtx.layers || [];
+  if (spineCtx.viewMode === 'spine' && spineCtx.gl && layers.length) {
     const canvas = $('#spineCanvas');
     const stage = $('#spineStage');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3013,12 +3003,14 @@ function renderSpineFrame(now) {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
-    if (spineCtx.playing) {
-      spineCtx.animState.update(dt * spineCtx.speed);
-    }
-    spineCtx.animState.apply(spineCtx.skeleton);
-    spineCtx.skeleton.scaleX = spineCtx.flipX ? -1 : 1;
-    spineCtx.skeleton.updateWorldTransform();
+    layers.forEach((layer) => {
+      if (spineCtx.playing) {
+        layer.animState.update(dt * spineCtx.speed);
+      }
+      layer.animState.apply(layer.skeleton);
+      layer.skeleton.scaleX = spineCtx.flipX ? -1 : 1;
+      layer.skeleton.updateWorldTransform();
+    });
 
     const b = spineCtx.bounds;
     const centerX = b.x + b.w / 2;
@@ -3047,7 +3039,9 @@ function renderSpineFrame(now) {
     spineCtx.shader.setUniform4x4f(spine.webgl.Shader.MVP_MATRIX, spineCtx.mvp.values);
 
     spineCtx.batcher.begin(spineCtx.shader);
-    spineCtx.renderer.draw(spineCtx.batcher, spineCtx.skeleton);
+    layers.forEach((layer) => {
+      spineCtx.renderer.draw(spineCtx.batcher, layer.skeleton);
+    });
     spineCtx.batcher.end();
     spineCtx.shader.unbind();
   }
@@ -3055,9 +3049,11 @@ function renderSpineFrame(now) {
   spineCtx.rafId = requestAnimationFrame(renderSpineFrame);
 }
 
-async function loadSpineModel(model) {
+async function loadSpineModels(modelList) {
+  const models = Array.isArray(modelList) ? modelList.filter(Boolean) : [modelList].filter(Boolean);
+  if (!models.length) return;
   const token = ++spineCtx.token;
-  spineCtx.activeModel = model;
+  spineCtx.activeModel = models[0];
   disposeSpineAssets();
   spineCtx.zoom = 1;
   spineCtx.panX = 0;
@@ -3065,11 +3061,16 @@ async function loadSpineModel(model) {
   spineCtx.flipX = false;
   updateSpineZoomBadge();
 
-  $('#spinePartsMeta').textContent = `${model.partCount || 0} sprite parts · ${model.label}`;
-  $('#spineSheetImg').src = model.textureUrl || '';
+  const totalParts = models.reduce((s, m) => s + (m.partCount || 0), 0);
+  const metaLabel = models.length > 1
+    ? `${totalParts} sprite parts · ${models.length} layers combined`
+    : `${models[0].partCount || 0} sprite parts · ${models[0].label}`;
+  const sheetModel = models.find((m) => m.layerOrder === 1) || models[0];
+  $('#spinePartsMeta').textContent = metaLabel;
+  $('#spineSheetImg').src = sheetModel.textureUrl || '';
   $('#spineAnimList').innerHTML = '';
   $('#spineAnimCount').textContent = '0';
-  setSpineOverlay(`Assembling ${model.label}…`);
+  setSpineOverlay(models.length > 1 ? `Assembling ${models.length} Live2D layers…` : `Assembling ${models[0].label}…`);
 
   try {
     await ensureSpineRuntime();
@@ -3077,8 +3078,10 @@ async function loadSpineModel(model) {
     const gl = ensureSpineGL();
     const am = new spine.webgl.AssetManager(gl);
     spineCtx.assetManager = am;
-    am.loadBinary(model.skelUrl);
-    am.loadTextureAtlas(model.atlasUrl);
+    models.forEach((m) => {
+      am.loadBinary(m.skelUrl);
+      am.loadTextureAtlas(m.atlasUrl);
+    });
 
     await new Promise((resolve, reject) => {
       const check = () => {
@@ -3094,25 +3097,46 @@ async function loadSpineModel(model) {
     });
     if (token !== spineCtx.token) return;
 
-    const atlas = am.get(model.atlasUrl);
-    const skelBytes = am.get(model.skelUrl);
-    if (!atlas || !skelBytes) throw new Error('Incomplete Spine skeleton or atlas data.');
+    const layers = [];
+    const isL2d = models.some((m) => m.isL2d);
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
 
-    const atlasLoader = new spine.AtlasAttachmentLoader(atlas);
-    const skelBin = new spine.SkeletonBinary(atlasLoader);
-    const skelData = skelBin.readSkeletonData(skelBytes);
-    const skeleton = new spine.Skeleton(skelData);
-    skeleton.setToSetupPose();
-    skeleton.updateWorldTransform();
+    for (const m of models) {
+      const atlas = am.get(m.atlasUrl);
+      const skelBytes = am.get(m.skelUrl);
+      if (!atlas || !skelBytes) continue;
+      const atlasLoader = new spine.AtlasAttachmentLoader(atlas);
+      const skelBin = new spine.SkeletonBinary(atlasLoader);
+      const skelData = skelBin.readSkeletonData(skelBytes);
+      const skeleton = new spine.Skeleton(skelData);
+      skeleton.setToSetupPose();
+      skeleton.updateWorldTransform();
 
-    const offset = new spine.Vector2();
-    const size = new spine.Vector2();
-    skeleton.getBounds(offset, size, []);
-    let bw = size.x > 10 ? size.x : (model.isL2d ? 1800 : 300);
-    let bh = size.y > 10 ? size.y : (model.isL2d ? 1800 : 300);
-    let bx = Number.isFinite(offset.x) ? offset.x : -bw / 2;
-    let by = Number.isFinite(offset.y) ? offset.y : (model.isL2d ? -bh / 2 : 0);
-    if (model.isL2d && (bw > 2800 || bh > 2800)) {
+      const offset = new spine.Vector2();
+      const size = new spine.Vector2();
+      skeleton.getBounds(offset, size, []);
+      if (size.x > 10 && size.y > 10 && Number.isFinite(offset.x) && Number.isFinite(offset.y)) {
+        minX = Math.min(minX, offset.x);
+        minY = Math.min(minY, offset.y);
+        maxX = Math.max(maxX, offset.x + size.x);
+        maxY = Math.max(maxY, offset.y + size.y);
+      }
+
+      const stateData = new spine.AnimationStateData(skelData);
+      stateData.defaultMix = 0.25;
+      const animState = new spine.AnimationState(stateData);
+      layers.push({ model: m, skeleton, animState });
+    }
+    if (!layers.length) throw new Error('Incomplete Spine skeleton or atlas data.');
+
+    let bw = Number.isFinite(maxX - minX) && (maxX - minX) > 10 ? (maxX - minX) : (isL2d ? 1800 : 300);
+    let bh = Number.isFinite(maxY - minY) && (maxY - minY) > 10 ? (maxY - minY) : (isL2d ? 1800 : 300);
+    let bx = Number.isFinite(minX) ? minX : -bw / 2;
+    let by = Number.isFinite(minY) ? minY : (isL2d ? -bh / 2 : 0);
+    if (isL2d && (bw > 2800 || bh > 2800)) {
       const cx = bx + bw / 2;
       const cy = by + bh / 2;
       bw = Math.min(bw, 2200);
@@ -3121,18 +3145,19 @@ async function loadSpineModel(model) {
       by = cy - bh / 2;
     }
     spineCtx.bounds = { x: bx, y: by, w: bw, h: bh };
+    spineCtx.layers = layers;
+    const primaryLayer = layers.find((l) => l.model.layerOrder === 1) || layers[0];
+    spineCtx.skeleton = primaryLayer.skeleton;
+    spineCtx.animState = primaryLayer.animState;
 
-    const stateData = new spine.AnimationStateData(skelData);
-    stateData.defaultMix = 0.25;
-    const animState = new spine.AnimationState(stateData);
-
-    spineCtx.skeleton = skeleton;
-    spineCtx.animState = animState;
-
-    const anims = (skelData.animations || []).map((a) => ({
-      name: a.name,
-      duration: Number(a.duration || 0),
-    }));
+    const animMap = new Map();
+    const orderedLayers = [primaryLayer, ...layers.filter((l) => l !== primaryLayer)];
+    orderedLayers.forEach((l) => {
+      ((l.skeleton.data && l.skeleton.data.animations) || []).forEach((a) => {
+        if (!animMap.has(a.name)) animMap.set(a.name, Number(a.duration || 0));
+      });
+    });
+    const anims = Array.from(animMap.entries()).map(([name, duration]) => ({ name, duration }));
     $('#spineAnimCount').textContent = String(anims.length);
     $('#spineAnimList').innerHTML = anims.map((a) => `
       <button type="button" class="spine-anim-btn" data-anim="${esc(a.name)}">
@@ -3142,13 +3167,22 @@ async function loadSpineModel(model) {
     `).join('');
 
     const animNames = anims.map((a) => a.name);
-    const startAnim = model.isL2d ? animNames.find((n) => n.toLowerCase() === 'start') : null;
+    const startAnim = isL2d ? animNames.find((n) => n.toLowerCase() === 'start') : null;
     const idleAnim = animNames.find((n) => n.toLowerCase() === 'idle');
     if (startAnim && idleAnim) {
       spineCtx.activeAnim = idleAnim;
-      skeleton.setToSetupPose();
-      animState.setAnimation(0, startAnim, false);
-      animState.addAnimation(0, idleAnim, true, 0);
+      layers.forEach((layer) => {
+        const lAnims = (layer.skeleton.data && layer.skeleton.data.animations) || [];
+        const lStart = lAnims.find((a) => a.name.toLowerCase() === 'start');
+        const lIdle = lAnims.find((a) => a.name.toLowerCase() === 'idle') || lAnims[0];
+        layer.skeleton.setToSetupPose();
+        if (lStart && lIdle) {
+          layer.animState.setAnimation(0, lStart.name, false);
+          layer.animState.addAnimation(0, lIdle.name, true, 0);
+        } else if (lIdle) {
+          layer.animState.setAnimation(0, lIdle.name, true);
+        }
+      });
       $$('#spineAnimList .spine-anim-btn').forEach((b) => {
         b.classList.toggle('active', b.dataset.anim === idleAnim);
       });
@@ -3166,39 +3200,8 @@ async function loadSpineModel(model) {
   }
 }
 
-async function openL2dViewer(dynId, charId = '', title = '') {
-  spineCtx.charId = charId || '';
-  spineCtx.charName = title || dynId;
-  spineCtx.viewMode = 'spine';
-  spineCtx.playing = true;
-  $('#spinePlayPauseBtn').textContent = '⏸ Pause';
-  $('#spineTitle').textContent = `${spineCtx.charName} · ✦ Live2D`;
-  $('#spinePartsMeta').textContent = 'Loading Live2D…';
-  $('#spineModelSelect').innerHTML = '';
-  $('#spineAnimList').innerHTML = '';
-  $('#spineAnimCount').textContent = '0';
-  $('#spineOpenOp').classList.toggle('hidden', !spineCtx.charId);
-  $('#spineModal').classList.remove('hidden');
-  syncSpineViewMode();
-  setSpineOverlay('Extracting Live2D Dynamic Art (Spine 3.8)…');
-
-  const token = ++spineCtx.token;
-  try {
-    const data = await api('/api/spine/l2d?id=' + encodeURIComponent(dynId));
-    if (token !== spineCtx.token) return;
-    spineCtx.models = data.models || [];
-    if (!spineCtx.models.length) {
-      setSpineOverlay('Live2D bundle not found locally or on CDN (check arts/dynchars/).');
-      return;
-    }
-    $('#spineModelSelect').innerHTML = spineCtx.models.map((m, i) => `
-      <option value="${i}">${esc(m.label)} (${m.partCount || 0} parts)</option>
-    `).join('');
-    await loadSpineModel(spineCtx.models[0]);
-  } catch (err) {
-    if (token !== spineCtx.token) return;
-    setSpineOverlay('Could not load Live2D: ' + err.message);
-  }
+async function loadSpineModel(model) {
+  return loadSpineModels([model]);
 }
 
 async function openSpineViewer(charId, charName = '') {
@@ -3255,7 +3258,12 @@ function wireSpineViewerControls() {
     ensureOperators().then(() => openOperator(cid));
   });
   $('#spineModelSelect').addEventListener('change', (ev) => {
-    const idx = Number(ev.target.value);
+    const val = ev.target.value;
+    if (val === 'all') {
+      loadSpineModels(spineCtx.models);
+      return;
+    }
+    const idx = Number(val);
     const model = spineCtx.models[idx];
     if (model) loadSpineModel(model);
   });
@@ -3335,15 +3343,18 @@ function wireSpineViewerControls() {
   stage.addEventListener('pointerup', (ev) => {
     const moved = Math.hypot((ev.clientX - (spineCtx.downX || 0)), (ev.clientY - (spineCtx.downY || 0)));
     spineCtx.dragging = false;
-    // Tap-to-Interact on Live2D / Spine if an Interact animation exists
-    if (moved < 6 && spineCtx.viewMode === 'spine' && spineCtx.animState && spineCtx.skeleton) {
-      const anims = (spineCtx.skeleton.data && spineCtx.skeleton.data.animations) || [];
-      const interact = anims.find((a) => a.name.toLowerCase() === 'interact');
-      const idle = anims.find((a) => a.name.toLowerCase() === 'idle' || a.name.toLowerCase() === 'relax');
-      if (interact) {
-        spineCtx.animState.setAnimation(0, interact.name, false);
-        if (idle) spineCtx.animState.addAnimation(0, idle.name, true, 0);
-      }
+    // Tap-to-Interact on Live2D / Spine across all active layers
+    const layers = spineCtx.layers || [];
+    if (moved < 6 && spineCtx.viewMode === 'spine' && layers.length) {
+      layers.forEach((layer) => {
+        const anims = (layer.skeleton.data && layer.skeleton.data.animations) || [];
+        const interact = anims.find((a) => a.name.toLowerCase() === 'interact');
+        const idle = anims.find((a) => a.name.toLowerCase() === 'idle' || a.name.toLowerCase() === 'relax');
+        if (interact) {
+          layer.animState.setAnimation(0, interact.name, false);
+          if (idle) layer.animState.addAnimation(0, idle.name, true, 0);
+        }
+      });
     }
   });
   stage.addEventListener('pointercancel', () => { spineCtx.dragging = false; });

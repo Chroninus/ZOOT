@@ -2098,11 +2098,6 @@ main { flex: 1; min-height: 0; position: relative; }
   color: #6ee7b7;
   border-color: rgba(52, 211, 153, 0.42);
 }
-.kind-badge.l2d {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(56, 189, 248, 0.28));
-  color: #e9d5ff;
-  border-color: rgba(192, 132, 252, 0.55);
-}
 
 .spine-modal {
   position: fixed;

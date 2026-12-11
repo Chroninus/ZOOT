@@ -417,15 +417,6 @@ def api_spine_models(char_id: str):
     return JSONResponse({"charId": char_id, "count": len(models), "models": models})
 
 
-@app.get("/api/spine/l2d")
-def api_spine_l2d(id: str):
-    try:
-        models = al.list_l2d_models(id)
-    except RuntimeError as exc:
-        raise HTTPException(503, str(exc)) from exc
-    return JSONResponse({"dynIllustId": id, "count": len(models), "models": models})
-
-
 @app.get("/api/spine/asset/{char_id}/{model_id}/{filename}")
 def api_spine_asset(char_id: str, model_id: str, filename: str):
     path = al.spine_asset_path(char_id, model_id, filename)

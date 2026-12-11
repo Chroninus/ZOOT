@@ -28,6 +28,7 @@ data/arknights_native.log
 data/webview*/
 
 # Raw game packages & large media binaries
+*.exe
 *.apk
 *.ab
 *.dat

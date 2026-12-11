@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZOOT · Rhodes Island Archive</title>
-  <link rel="stylesheet" href="/app.css?v=39">
+  <link rel="stylesheet" href="/app.css?v=40">
 </head>
 <body>
   <div class="app">
@@ -115,7 +115,6 @@
               <button type="button" data-section="base">Base</button>
               <button type="button" data-section="e2">Elite 2</button>
               <button type="button" data-section="skins">Skins</button>
-              <button type="button" data-section="chibi">Chibi / Spine</button>
               <button type="button" data-section="cg">Event CG</button>
             </div>
 
@@ -256,70 +255,6 @@
     </div>
   </div>
 
-  <!-- Spine 3.8 Chibi Assembler & Animation Viewer Modal -->
-  <div class="spine-modal hidden" id="spineModal" role="dialog" aria-modal="true" aria-labelledby="spineTitle">
-    <div class="spine-dialog">
-      <div class="spine-head">
-        <div class="spine-head-left">
-          <h3 id="spineTitle">Chibi Spine</h3>
-          <span class="spine-meta-pill" id="spinePartsMeta">—</span>
-        </div>
-        <div class="spine-head-actions">
-          <select id="spineModelSelect" class="select" title="Switch Spine Model (Battle Front / Back / RIIC Base / Skin)"></select>
-          <div class="segmented" id="spineViewMode" title="Switch between assembled Spine animation and raw chibi sprite sheet">
-            <button type="button" class="active" data-sview="spine">Assembled Spine</button>
-            <button type="button" data-sview="sheet">Sprite Parts</button>
-          </div>
-          <button type="button" class="btn ghost small" id="spineOpenOp">Operator →</button>
-          <button type="button" class="btn ghost small" id="spineCloseBtn">Close ×</button>
-        </div>
-      </div>
-
-      <div class="spine-body">
-        <div class="spine-stage bg-checker" id="spineStage">
-          <canvas id="spineCanvas"></canvas>
-          <img id="spineSheetImg" class="spine-sheet-img hidden" alt="">
-          <div class="spine-overlay hidden" id="spineOverlay">Loading Spine data…</div>
-          <div class="spine-stage-bar">
-            <div class="spine-bg-swatches" id="spineBgSwatches">
-              <button type="button" class="chip active" data-sbg="checker">Checker</button>
-              <button type="button" class="chip" data-sbg="dark">Dark</button>
-              <button type="button" class="chip" data-sbg="green">Green</button>
-            </div>
-            <div class="spine-cam-controls">
-              <button type="button" class="btn ghost small" id="spineFlipBtn" title="Flip horizontal">⇄ Flip</button>
-              <button type="button" class="btn ghost small" id="spineZoomOut" title="Zoom out">−</button>
-              <button type="button" class="btn ghost small" id="spineZoomReset" title="Reset view">100%</button>
-              <button type="button" class="btn ghost small" id="spineZoomIn" title="Zoom in">+</button>
-            </div>
-          </div>
-        </div>
-
-        <aside class="spine-sidebar">
-          <div class="spine-ctrl-box">
-            <div class="spine-ctrl-row">
-              <button type="button" class="btn primary small" id="spinePlayPauseBtn">⏸ Pause</button>
-              <label class="toggle-pill small">
-                <input type="checkbox" id="spineLoopToggle" checked>
-                <span>Loop</span>
-              </label>
-            </div>
-            <div class="spine-speed-row">
-              <span>Speed</span>
-              <input type="range" id="spineSpeedRange" min="0.25" max="2" step="0.05" value="1">
-              <code id="spineSpeedVal">1.00x</code>
-            </div>
-          </div>
-          <div class="spine-anim-head">
-            <span>Animations</span>
-            <em id="spineAnimCount">0</em>
-          </div>
-          <div class="spine-anim-list" id="spineAnimList"></div>
-        </aside>
-      </div>
-    </div>
-  </div>
-
   <!-- System Diagnostics & Hot-Update Manager Modal -->
   <div class="hu-modal hidden" id="huModal" role="dialog" aria-modal="true" aria-labelledby="huTitle">
     <div class="hu-dialog">
@@ -376,6 +311,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="/app.js?v=39"></script>
+  <script src="/app.js?v=40"></script>
 </body>
 </html>

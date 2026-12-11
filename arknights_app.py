@@ -392,51 +392,6 @@ def api_cg_full(rel: str, texture: str, download: bool = False):
 
 
 # ---------------------------------------------------------------------------
-# Spine 3.8 Chibi Assembler & Animation Viewer
-# ---------------------------------------------------------------------------
-
-
-@app.get("/api/spine/runtime.js")
-def api_spine_runtime():
-    path = al.spine_runtime_path()
-    if not path:
-        raise HTTPException(503, "Unable to load Spine 3.8 WebGL runtime")
-    return FileResponse(
-        str(path),
-        media_type="application/javascript",
-        headers={"Cache-Control": "public, max-age=604800"},
-    )
-
-
-@app.get("/api/spine/models/{char_id}")
-def api_spine_models(char_id: str):
-    try:
-        models = al.list_spine_models(char_id)
-    except RuntimeError as exc:
-        raise HTTPException(503, str(exc)) from exc
-    return JSONResponse({"charId": char_id, "count": len(models), "models": models})
-
-
-@app.get("/api/spine/asset/{char_id}/{model_id}/{filename}")
-def api_spine_asset(char_id: str, model_id: str, filename: str):
-    path = al.spine_asset_path(char_id, model_id, filename)
-    if not path:
-        raise HTTPException(404, "spine asset not found")
-    low = filename.lower()
-    if low.endswith(".png"):
-        media = "image/png"
-    elif low.endswith(".atlas"):
-        media = "text/plain; charset=utf-8"
-    else:
-        media = "application/octet-stream"
-    return FileResponse(
-        str(path),
-        media_type=media,
-        headers={"Cache-Control": "public, max-age=86400"},
-    )
-
-
-# ---------------------------------------------------------------------------
 # Music
 # ---------------------------------------------------------------------------
 

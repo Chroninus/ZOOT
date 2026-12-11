@@ -2927,7 +2927,6 @@ DEFAULT_VARIANTS = [
 ]
 
 _ART_BAD_NAME = re.compile(r"(\[alpha\]$|^build_|^illust_|_Material$|\[alpha\]b$)")
-_CHIBI_BAD_NAME = re.compile(r"(\[alpha\]$|_Material$|\[alpha\]b$)")
 
 
 def art_entries() -> list[dict]:
@@ -2971,29 +2970,6 @@ def art_entries() -> list[dict]:
                     "prefixes": [char_id + suffix],
                 }
             )
-        entries.append(
-            {
-                "id": f"{char_id}|chibi|",
-                "charId": char_id,
-                "charName": op["name"],
-                "charNameZh": op.get("nameZh") or op["name"],
-                "stars": op["stars"],
-                "profession": op["profession"],
-                "kind": "chibi",
-                "variant": "chibi",
-                "skinId": "",
-                "skinKey": f"{char_id}#chibi",
-                "label": "Chibi Spine",
-                "skinName": "",
-                "skinGroupName": "",
-                "artist": base_artist,
-                "date": release["timestamp"] or 0,
-                "dateText": release["date"],
-                "patch": release["patch"],
-                "bundles": [f"charpack/{char_id}.ab", f"chararts/{char_id}.ab"],
-                "prefixes": [char_id, f"build_{char_id}"],
-            }
-        )
 
     for skin_key, skin in skins.items():
         if "@" not in skin_key:
@@ -3163,15 +3139,10 @@ def _pick_texture(
 
 
 def resolve_art(char_id: str, variant: str, skin_id: str = "", allow_remote: bool = False) -> Optional[dict]:
-    bad_re = _ART_BAD_NAME
     if variant == "skin":
         bundles = [f"skinpack/{char_id}.ab", f"chararts/{char_id}.ab"]
         prefix = f"{char_id}_{skin_id.replace('@', '_')}"
         prefixes = [prefix]
-    elif variant == "chibi":
-        bundles = [f"charpack/{char_id}.ab", f"chararts/{char_id}.ab"]
-        prefixes = [char_id, f"build_{char_id}"]
-        bad_re = _CHIBI_BAD_NAME
     else:
         target_variant = "e1" if variant == "e0" else variant
         bundles = [f"chararts/{char_id}.ab"]
@@ -3182,7 +3153,7 @@ def resolve_art(char_id: str, variant: str, skin_id: str = "", allow_remote: boo
         if not find_bundle(rel, allow_remote=allow_remote):
             continue
         textures = _scan_textures(rel, allow_remote=allow_remote)
-        name = _pick_texture(prefixes, textures, bad_re=bad_re)
+        name = _pick_texture(prefixes, textures)
         if name:
             width, height = textures[name]
             return {
@@ -4671,317 +4642,6 @@ def resolve_event_cover(
     except Exception:
         pass
     return None
-
-
-# ---------------------------------------------------------------------------
-# Spine 3.8 Chibi Extractor & Runtime Cache
-# ---------------------------------------------------------------------------
-
-_spine_locks: dict[str, threading.Lock] = {}
-_spine_locks_lock = threading.Lock()
-_SPINE_RUNTIME_URLS = (
-    "https://cdn.jsdelivr.net/gh/EsotericSoftware/spine-runtimes@3.8/spine-ts/build/spine-webgl.js",
-    "https://raw.githubusercontent.com/EsotericSoftware/spine-runtimes/3.8/spine-ts/build/spine-webgl.js",
-)
-
-
-def _spine_lock(key: str) -> threading.Lock:
-    with _spine_locks_lock:
-        return _spine_locks.setdefault(key, threading.Lock())
-
-
-def spine_runtime_path() -> Optional[Path]:
-    """Return cached local copy of Spine 3.8 WebGL JS runtime (downloads once)."""
-    target = CACHE / "spine" / "spine-webgl-3.8.js"
-    if target.is_file() and target.stat().st_size > 20_000:
-        return target
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with _spine_lock("__runtime__"):
-        if target.is_file() and target.stat().st_size > 20_000:
-            return target
-        for url in _SPINE_RUNTIME_URLS:
-            try:
-                resp = requests.get(url, timeout=30)
-                if resp.ok and len(resp.content) > 20_000 and b"spine" in resp.content[:4096]:
-                    tmp = target.with_suffix(".js.tmp")
-                    tmp.write_bytes(resp.content)
-                    tmp.replace(target)
-                    return target
-            except Exception:
-                LOG.warning("failed to fetch Spine 3.8 runtime from %s", url)
-    return None
-
-
-def _strip_spine_ext(name: str) -> str:
-    low = name.lower()
-    for ext in (".skel.bytes", ".atlas.txt", ".skel", ".atlas", ".bytes", ".txt"):
-        if low.endswith(ext):
-            return name[: -len(ext)]
-    return name
-
-
-def _read_text_asset_bytes(obj) -> tuple[str, bytes]:
-    data = obj.read()
-    name = str(getattr(data, "m_Name", "") or "")
-    raw = getattr(data, "script", None)
-    if raw is None:
-        raw = getattr(data, "m_Script", b"")
-    if isinstance(raw, str):
-        raw_bytes = raw.encode("utf-8", errors="surrogateescape")
-    elif isinstance(raw, (bytes, bytearray, memoryview)):
-        raw_bytes = bytes(raw)
-    else:
-        raw_bytes = b""
-    return name, raw_bytes
-
-
-def _parse_atlas_pages_and_parts(atlas_text: str) -> tuple[list[str], list[str]]:
-    pages: list[str] = []
-    parts: list[str] = []
-    for raw_line in atlas_text.splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        if raw_line.startswith((" ", "\t")) or ":" in line:
-            continue
-        if line.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
-            pages.append(line)
-        else:
-            if line not in parts:
-                parts.append(line)
-    return pages, parts
-
-
-def _detect_spine_mode(container_dir: str, stem: str) -> tuple[str, str]:
-    c = (container_dir or "").lower()
-    s = (stem or "").lower()
-    is_skin = "#" in s or "skin" in c
-    if s.startswith("build_") or "/building" in c or "dorm" in c:
-        mode = "build"
-        base_label = "RIIC Base (Dorm)"
-    elif "/back" in c or s.endswith("_back"):
-        mode = "back"
-        base_label = "Battle Back"
-    elif "/front" in c or s.endswith("_front"):
-        mode = "front"
-        base_label = "Battle Front"
-    else:
-        mode = "front"
-        base_label = "Battle Front"
-    if is_skin:
-        suffix = stem.split("#", 1)[-1] if "#" in stem else "skin"
-        return mode, f"Skin ({suffix}) · {base_label}"
-    return mode, base_label
-
-
-def _safe_url_token(text: str) -> str:
-    return re.sub(r"[^A-Za-z0-9._-]+", "_", str(text or "")).strip("_") or "model"
-
-
-def _extract_spine_from_bundle(
-    rel: str,
-    char_id: str,
-    allow_remote: bool = False,
-) -> list[dict]:
-    path = find_bundle(rel, allow_remote=allow_remote)
-    if not path or not path.is_file():
-        return []
-    mtime = _mtime(path)
-    safe_dir_key = _safe_url_token(char_id)
-    bundle_key = _sha1(rel, mtime)[:12]
-    lock_key = f"{safe_dir_key}:{bundle_key}"
-
-    with _spine_lock(lock_key):
-        env = _load_unity(path)
-        container_by_pid: dict[int, str] = {}
-        try:
-            for cpath, pptr in (getattr(env, "container", None) or {}).items():
-                pid = getattr(pptr, "path_id", None)
-                if pid is not None:
-                    container_by_pid[int(pid)] = str(cpath).replace("\\", "/")
-        except Exception:
-            pass
-
-        skels: list[dict] = []
-        atlases: list[dict] = []
-        tex_names_by_dir: dict[str, list[str]] = {}
-        all_tex_names: list[str] = []
-
-        for obj in env.objects:
-            tname = obj.type.name
-            cpath = container_by_pid.get(int(obj.path_id), "")
-            cdir = cpath.rsplit("/", 1)[0].lower() if "/" in cpath else ""
-            if tname == "Texture2D":
-                try:
-                    meta = obj.read_typetree()
-                    t_mname = str(meta.get("m_Name") or "")
-                except Exception:
-                    continue
-                if t_mname and not t_mname.endswith("[alpha]"):
-                    all_tex_names.append(t_mname)
-                    tex_names_by_dir.setdefault(cdir, []).append(t_mname)
-                continue
-            if tname != "TextAsset":
-                continue
-            try:
-                name, raw = _read_text_asset_bytes(obj)
-            except Exception:
-                continue
-            if not raw:
-                continue
-            low_name = name.lower()
-            low_cpath = cpath.lower()
-            stem = _strip_spine_ext(name or Path(cpath).name)
-            is_atlas = low_name.endswith((".atlas", ".atlas.txt")) or low_cpath.endswith((".atlas", ".atlas.txt"))
-            is_skel = low_name.endswith((".skel", ".skel.bytes")) or low_cpath.endswith((".skel", ".skel.bytes"))
-            if not is_atlas and not is_skel:
-                head = raw[:512]
-                if b".png" in head and b"size:" in head:
-                    is_atlas = True
-                elif b"3.8." in raw[:64] or b"3.7." in raw[:64]:
-                    is_skel = True
-            if is_skel:
-                skels.append({"name": name, "stem": stem, "cdir": cdir, "raw": raw})
-            elif is_atlas:
-                atlases.append({"name": name, "stem": stem, "cdir": cdir, "raw": raw})
-
-        if not skels or not atlases:
-            return []
-
-        models: list[dict] = []
-        for sk in skels:
-            atlas = next(
-                (a for a in atlases if a["cdir"] == sk["cdir"] and a["stem"].lower() == sk["stem"].lower()),
-                None,
-            ) or next(
-                (a for a in atlases if a["stem"].lower() == sk["stem"].lower()),
-                None,
-            ) or next(
-                (a for a in atlases if a["cdir"] == sk["cdir"]),
-                None,
-            )
-            if not atlas:
-                continue
-
-            atlas_text = atlas["raw"].decode("utf-8", errors="replace")
-            pages, parts = _parse_atlas_pages_and_parts(atlas_text)
-            if not pages:
-                continue
-
-            mode, label = _detect_spine_mode(sk["cdir"], sk["stem"])
-            model_id = f"{mode}_{_sha1(rel, sk['cdir'], sk['stem'], mtime)[:10]}"
-            out_dir = CACHE / "spine" / safe_dir_key / model_id
-            out_dir.mkdir(parents=True, exist_ok=True)
-
-            safe_stem = _safe_url_token(sk["stem"])
-            skel_fname = f"{safe_stem}.skel"
-            atlas_fname = f"{safe_stem}.atlas"
-            skel_fp = out_dir / skel_fname
-            atlas_fp = out_dir / atlas_fname
-
-            exported_textures: list[str] = []
-            rewritten_atlas = atlas_text
-            for page in pages:
-                tex_stem = Path(page).stem
-                target_tex_name = tex_stem
-                if target_tex_name not in all_tex_names:
-                    dir_cands = tex_names_by_dir.get(sk["cdir"]) or []
-                    hit = next((t for t in dir_cands if t.lower() == tex_stem.lower()), None)
-                    if not hit:
-                        hit = next((t for t in all_tex_names if t.lower() == tex_stem.lower()), None)
-                    if not hit and dir_cands:
-                        hit = dir_cands[0]
-                    if hit:
-                        target_tex_name = hit
-                png_name = f"{_safe_url_token(tex_stem)}.png"
-                png_fp = out_dir / png_name
-                if not png_fp.is_file() or png_fp.stat().st_size < 128:
-                    img = _load_texture_image(env, target_tex_name)
-                    if img is None:
-                        continue
-                    tmp_png = png_fp.with_suffix(".png.tmp")
-                    img.save(tmp_png, format="PNG")
-                    tmp_png.replace(png_fp)
-                exported_textures.append(png_name)
-                if page != png_name:
-                    rewritten_atlas = rewritten_atlas.replace(page, png_name)
-
-            if not exported_textures:
-                continue
-
-            if not skel_fp.is_file() or skel_fp.stat().st_size != len(sk["raw"]):
-                skel_fp.write_bytes(sk["raw"])
-            atlas_bytes = rewritten_atlas.encode("utf-8")
-            if not atlas_fp.is_file() or atlas_fp.stat().st_size != len(atlas_bytes):
-                atlas_fp.write_bytes(atlas_bytes)
-
-            models.append(
-                {
-                    "id": model_id,
-                    "charId": char_id,
-                    "label": label,
-                    "mode": mode,
-                    "stem": sk["stem"],
-                    "bundle": rel,
-                    "skel": skel_fname,
-                    "atlas": atlas_fname,
-                    "textures": exported_textures,
-                    "parts": parts,
-                    "partCount": len(parts),
-                    "skelUrl": f"/api/spine/asset/{safe_dir_key}/{model_id}/{skel_fname}",
-                    "atlasUrl": f"/api/spine/asset/{safe_dir_key}/{model_id}/{atlas_fname}",
-                    "textureUrl": f"/api/spine/asset/{safe_dir_key}/{model_id}/{exported_textures[0]}",
-                }
-            )
-        return models
-
-
-def list_spine_models(char_id: str) -> list[dict]:
-    """Extract and list all Spine 3.8 chibi models for ``char_id``."""
-    safe_char = Path(char_id).name
-    if not safe_char:
-        return []
-    models: list[dict] = []
-    seen: set[tuple[str, str]] = set()
-
-    # Primary chibi bundle (auto-fetches via On-Demand CDN if enabled)
-    candidates: list[tuple[str, bool]] = [
-        (f"charpack/{safe_char}.ab", True),
-        (f"skinpack/{safe_char}.ab", False),
-        (f"chararts/{safe_char}.ab", False),
-    ]
-    for rel, allow_remote in candidates:
-        found = _extract_spine_from_bundle(rel, safe_char, allow_remote=allow_remote)
-        for m in found:
-            key = (m["mode"], m["stem"].lower())
-            if key not in seen:
-                seen.add(key)
-                models.append(m)
-
-    if not models:
-        # Fallback: try fetching chararts remotely if charpack was unavailable
-        for m in _extract_spine_from_bundle(f"chararts/{safe_char}.ab", safe_char, allow_remote=True):
-            key = (m["mode"], m["stem"].lower())
-            if key not in seen:
-                seen.add(key)
-                models.append(m)
-
-    order = {"front": 0, "build": 1, "back": 2}
-    models.sort(key=lambda m: ("skin" in m["label"].lower(), order.get(m["mode"], 9), m["label"]))
-    return models
-
-
-def spine_asset_path(char_id: str, model_id: str, filename: str) -> Optional[Path]:
-    safe_char = Path(char_id).name
-    safe_model = Path(model_id).name
-    safe_file = Path(filename).name
-    if not (safe_char and safe_model and safe_file):
-        return None
-    base = (CACHE / "spine").resolve()
-    target = (base / safe_char / safe_model / safe_file).resolve()
-    if not str(target).startswith(str(base)) or not target.is_file():
-        return None
-    return target
 
 
 def clear_art_cache() -> None:

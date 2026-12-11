@@ -1,0 +1,52 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build / packaging outputs
+build/
+dist/
+*.spec
+
+# Local caches & extracted game/audio assets (regenerated automatically)
+cache/
+tools/
+
+# Personal config, shortcuts, logs & WebView2 profiles
+arknights_config.json
+*.lnk
+*.log
+data/native.log
+data/arknights_native.log
+data/webview*/
+
+# Raw game packages & large media binaries
+*.apk
+*.ab
+*.dat
+*.usm
+*.flac
+*.wav
+*.mp3
+*.ogg
+*.m4a
+*.zip
+*.7z
+*.part
+*.tmp
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

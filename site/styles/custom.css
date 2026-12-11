@@ -1,0 +1,1975 @@
+/* Local additions (download panel). Kept separate from the original stylesheet. */
+
+/* ---------- Cyrillic fallback ----------
+   The bundled Source Han Sans subsets carry only a handful of Cyrillic glyphs.
+   Russian titles therefore mixed two faces mid-word: the missing letters fell
+   back to the browser's default serif while the rest stayed in Source Han.
+   These later declarations claim only the Cyrillic ranges for the two site
+   families, so those codepoints come from one consistent Windows sans face
+   while Latin and CJK keep the original bundled fonts. */
+@font-face {
+  font-family: "Sans-Regular";
+  src: local("Segoe UI"), local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  font-weight: normal;
+  font-style: normal;
+  unicode-range: U+0400-04FF, U+0500-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F;
+}
+@font-face {
+  font-family: "Sans-Bold";
+  src: local("Segoe UI Bold"), local("Segoe UI Semibold"), local("Arial Bold"), local("Arial");
+  font-weight: normal;
+  font-style: normal;
+  unicode-range: U+0400-04FF, U+0500-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F;
+}
+
+:root {
+  --ms-accent: #dedede;
+  --ms-accent-dim: rgba(235, 235, 235, 0.35);
+  --ms-text: #e2e4e8;
+  --ms-muted: #959595;
+  --ms-line: rgba(235, 235, 235, 0.18);
+  --ms-panel: rgba(13, 13, 13, 0.97);
+  --ms-np-w: clamp(260px, 25vw, 340px);
+}
+
+/* ---------- header fit ----------
+   The original header is sized in rem and the site derives rem from the
+   window height.  On squarer windows the fixed logo plus the 10.08rem
+   decorative visualiser and the nav exceed the viewport width, so the nav is
+   pushed past the right edge and its last entries become unreachable.
+   Let the decorative visualiser give way first: the nav keeps its natural
+   width while the canvas shrinks to the space that is actually left. */
+header [class*="action___"] {
+  min-width: 0;
+}
+header [class*="action___"] [class*="home___"] {
+  flex: none;
+}
+header [class*="playWidget___"] {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+header [class*="playWidgetCanvas___"] {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-aspect-ratio: 1/1) {
+  header [class*="playWidget___"] {
+    display: none;
+  }
+}
+
+/* ---------- nav entry ---------- */
+nav [class*="userGroup"] {
+  display: none !important;
+}
+.ms-dl-nav {
+  cursor: pointer;
+  user-select: none;
+}
+.ms-dl-nav:after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 0.08rem;
+  background: var(--ms-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.ms-dl-nav:hover:after {
+  transform: scaleX(1);
+}
+
+/* ---------- album detail button ---------- */
+.ms-album-dl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 2.74rem;
+  height: 0.86rem;
+  padding: 0 0.6rem;
+  color: var(--ms-accent);
+  font-family: "Geometos", "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 0.26rem;
+  letter-spacing: 0.02rem;
+  cursor: pointer;
+  border: 1px solid var(--ms-accent-dim);
+  background: linear-gradient(100deg, rgba(235, 235, 235, 0.14), rgba(235, 235, 235, 0.02));
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  z-index: 3;
+}
+
+.albumDetail___1OsA4 .content___3p_Sl .info___2RCN_ {
+  position: relative;
+}
+
+.ms-album-dl:hover {
+  color: #05090c;
+  border-color: var(--ms-accent);
+  background: linear-gradient(100deg, #dedede, #c2c2c2);
+}
+
+.ms-album-dl svg {
+  width: 0.34rem;
+  height: 0.34rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ms-album-dl.is-busy {
+  color: var(--ms-accent);
+  background: rgba(235, 235, 235, 0.06);
+  cursor: progress;
+}
+
+/* ---------- player page ---------- */
+/* The playlist panel is pinned to the window's right edge, but the site only
+   pads its header on the left.  Give the header a matching right gutter so the
+   download chip is not jammed against the frame (the outer 6px of a frameless
+   window is the native resize border). */
+.sideList___1LxFJ .header___2Ew92,
+[class*="sideList___"] > [class*="header___"] {
+  padding-right: 0.36rem;
+}
+
+.sideList___1LxFJ .header___2Ew92 .label___4mBb_,
+[class*="sideList___"] > [class*="header___"] [class*="label___"] {
+  /* The site tucks the label under the disc icon with a negative margin.
+     Start it after the icon instead so neither glyph clips the other. */
+  margin-left: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The drawer is translucent and slides in over the player's right gutter,
+   exactly where the site pins the back arrow.  Left visible, the chevron
+   ghosted through the "PLAYLIST" header.  Hide it while the drawer is open;
+   the delayed transition keeps it hidden until the slide-out finishes. */
+.musicPlayPage___3klov .title___1aiSo .returnButton___3KF2E {
+  transition: visibility 0s linear 0.5s;
+}
+
+body:has([class*="sideList___"][class*="visible___"])
+  .musicPlayPage___3klov
+  .title___1aiSo
+  .returnButton___3KF2E {
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0s;
+}
+
+/* Song download entry in the player's playlist header. */
+.ms-player-dl {
+  flex: 0 0 auto;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  height: 0.6rem;
+  padding: 0 0.2rem;
+  color: #c6c9ce;
+  font-family: "Geometos", "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 0.24rem;
+  letter-spacing: 0.02rem;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.18);
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  z-index: 4;
+}
+
+.ms-player-dl svg {
+  width: 0.3rem;
+  height: 0.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ms-player-dl:hover {
+  color: var(--ms-accent);
+  border-color: var(--ms-accent);
+  background: rgba(235, 235, 235, 0.12);
+}
+
+/* Playlist row buttons sit on the right of each item.  Keep them out of the
+   window's resize border and make the hidden state non-interactive so a click
+   on the empty right end of a row selects the song instead of downloading it. */
+.ms-row-dl {
+  position: absolute;
+  right: 0.3rem;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  transform: translateY(-50%);
+  color: #9c9fa4;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.35);
+  transition: opacity 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  z-index: 4;
+}
+
+.ms-row-dl svg {
+  width: 0.3rem;
+  height: 0.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sideList___1LxFJ .listItem___3z9Ff:hover .ms-row-dl,
+.ms-row-dl:focus {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ms-row-dl:hover {
+  color: var(--ms-accent);
+  border-color: var(--ms-accent);
+}
+
+/* The SPA fades the album-detail panel by dropping its show class while the
+   children stay mounted. Site rules do not cover our injected button, so hide
+   it from CSS as well as removing it from the DOM. */
+[class*="albumDetail___"]:not([class*="show___"]) .ms-album-dl {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Squarer windows: the album-detail stage is a fixed 25.6584rem wide and the
+   return button is parked just outside its right edge, so below ~1.41 aspect
+   both the panel and the button run off the screen.  Keep the stage's left
+   edge (where the cover sits) and pull its right edge in far enough to give
+   the button a home; the text column gives up the extra width first.  On
+   square/tall windows also cap the site's height-driven rem by the window
+   width so the 9.2rem cover cannot grow past the viewport. */
+@media (max-aspect-ratio: 6/5) {
+  html.ms-native {
+    font-size: min(4.6296vh, 3.7vw) !important;
+  }
+  /* The site's cover fly-in writes inline left/top from its own height-based
+     rem, which no longer matches the capped rem, so pin the cover to the
+     detail stage to keep it aligned with the text column. */
+  html.ms-native [class*="albumDetail___"] [class*="cover___2JVqm"] {
+    top: calc(6.18rem + 32px) !important;
+    left: calc(50% - 12.8292rem) !important;
+  }
+}
+@media (max-aspect-ratio: 7/5) {
+  html.ms-native [class*="albumDetail___"] > [class*="content___"] {
+    right: 4.6rem !important;
+    width: auto !important;
+  }
+  html.ms-native [class*="albumDetail___"] > [class*="content___"] > [class*="info___"] {
+    width: min(14.16rem, calc(100% - 11.5rem)) !important;
+  }
+  html.ms-native [class*="albumDetail___"] > [class*="buttonClose___"] {
+    right: 1.2rem !important;
+  }
+}
+
+/* ---------- launcher ---------- */
+.ms-dl-launcher {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px 0 16px;
+  color: var(--ms-accent);
+  font-family: "Geometos", "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  border: 1px solid var(--ms-accent-dim);
+  background: rgba(8, 8, 8, 0.82);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(235, 235, 235, 0.05);
+  transition: all 0.3s ease;
+  user-select: none;
+}
+.ms-dl-launcher:hover {
+  color: #05090c;
+  background: var(--ms-accent);
+  border-color: var(--ms-accent);
+}
+.ms-dl-launcher svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- panel ---------- */
+.ms-dl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3vh 3vw;
+  background: rgba(2, 5, 8, 0.72);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.ms-dl-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ms-dl-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1060px, 94vw);
+  height: min(760px, 90vh);
+  color: var(--ms-text);
+  border: 1px solid var(--ms-line);
+  background: linear-gradient(145deg, rgba(21, 21, 21, 0.99), rgba(10, 10, 10, 0.99));
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  transform: translateY(14px) scale(0.99);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: "Sans-Regular", "SourceHanSansCN-Regular", sans-serif;
+  overflow: hidden;
+}
+.ms-dl-overlay.is-open .ms-dl-panel {
+  transform: none;
+}
+
+/* corner brackets */
+.ms-dl-panel:before,
+.ms-dl-panel:after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 3;
+}
+.ms-dl-panel:before {
+  left: -1px;
+  top: -1px;
+  border-left: 2px solid var(--ms-accent);
+  border-top: 2px solid var(--ms-accent);
+}
+.ms-dl-panel:after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid var(--ms-accent);
+  border-bottom: 2px solid var(--ms-accent);
+}
+
+.ms-dl-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 26px 30px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex: none;
+  background: radial-gradient(120% 160% at 0% 0%, rgba(235, 235, 235, 0.08), transparent 55%);
+}
+
+.ms-dl-title {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ms-dl-kicker {
+  color: var(--ms-accent);
+  font-family: "Geometos", "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  opacity: 0.85;
+}
+.ms-dl-h1 {
+  margin: 0;
+  font-family: "Geometos", "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 24px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  color: #fff;
+}
+.ms-dl-sub {
+  margin: 0;
+  color: var(--ms-muted);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+}
+.ms-dl-sub b {
+  color: var(--ms-accent);
+  font-weight: normal;
+}
+
+.ms-dl-close {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c6c9ce;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+  transition: all 0.25s ease;
+}
+.ms-dl-close:hover {
+  color: #05090c;
+  background: var(--ms-accent);
+  border-color: var(--ms-accent);
+}
+.ms-dl-close svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ms-dl-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex: none;
+}
+
+.ms-dl-tabs {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.ms-dl-tab {
+  height: 34px;
+  padding: 0 18px;
+  color: var(--ms-muted);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+.ms-dl-tab:hover {
+  color: var(--ms-text);
+}
+.ms-dl-tab.is-active {
+  color: var(--ms-accent);
+  border-color: var(--ms-accent-dim);
+  background: rgba(235, 235, 235, 0.08);
+}
+
+.ms-dl-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.ms-dl-search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 34px 0 12px;
+  color: var(--ms-text);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  outline: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.25s ease;
+  box-sizing: border-box;
+}
+.ms-dl-search input:focus {
+  border-color: var(--ms-accent-dim);
+}
+.ms-dl-search input::placeholder {
+  color: #656565;
+}
+.ms-dl-search svg {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  stroke: var(--ms-muted);
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.ms-dl-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px 22px 22px;
+}
+.ms-dl-body::-webkit-scrollbar {
+  width: 8px;
+}
+.ms-dl-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+.ms-dl-body::-webkit-scrollbar-thumb {
+  background: rgba(235, 235, 235, 0.2);
+}
+.ms-dl-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(235, 235, 235, 0.38);
+}
+
+.ms-dl-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  transition: background 0.2s ease;
+}
+.ms-dl-row:hover {
+  background: rgba(235, 235, 235, 0.04);
+}
+
+.ms-dl-cover {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #151515;
+}
+.ms-dl-cover-fallback {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #414141;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #121212;
+  font-family: "Geometos", sans-serif;
+  font-size: 14px;
+}
+
+.ms-dl-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ms-dl-name {
+  color: #e9edf1;
+  font-family: "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 14px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-dl-info {
+  color: var(--ms-muted);
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-dl-info .ms-dl-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  color: var(--ms-accent);
+  border: 1px solid rgba(235, 235, 235, 0.25);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+.ms-dl-info .ms-dl-tag.is-muted {
+  color: #757575;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.ms-dl-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.ms-dl-btn {
+  height: 30px;
+  padding: 0 14px;
+  color: var(--ms-accent);
+  font-family: "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--ms-accent-dim);
+  background: rgba(235, 235, 235, 0.06);
+  transition: all 0.25s ease;
+}
+.ms-dl-btn:hover {
+  color: #05090c;
+  background: var(--ms-accent);
+  border-color: var(--ms-accent);
+}
+.ms-dl-btn.is-busy {
+  color: var(--ms-muted);
+  border-color: rgba(255, 255, 255, 0.15);
+  background: transparent;
+  cursor: progress;
+}
+.ms-dl-btn.is-done {
+  color: #05090c;
+  background: var(--ms-accent);
+  border-color: var(--ms-accent);
+}
+.ms-dl-btn.is-ghost {
+  color: var(--ms-muted);
+  border-color: rgba(255, 255, 255, 0.14);
+  background: transparent;
+}
+.ms-dl-btn.is-ghost:hover {
+  color: var(--ms-text);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+.ms-dl-btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ms-dl-ext {
+  color: #757575;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  padding: 0 6px;
+  transition: color 0.2s ease;
+}
+.ms-dl-ext:hover {
+  color: var(--ms-accent);
+}
+
+.ms-dl-caret {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #757575;
+  cursor: pointer;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+.ms-dl-caret svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ms-dl-row.is-open .ms-dl-caret {
+  transform: rotate(90deg);
+  color: var(--ms-accent);
+}
+
+.ms-dl-tracks {
+  display: none;
+  padding: 2px 12px 12px 74px;
+  background: rgba(0, 0, 0, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+}
+.ms-dl-tracks.is-open {
+  display: block;
+}
+.ms-dl-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+}
+.ms-dl-track:last-child {
+  border-bottom: none;
+}
+.ms-dl-track-no {
+  width: 26px;
+  flex: none;
+  color: #656565;
+  font-family: "Geometos", monospace;
+  font-size: 11px;
+  text-align: right;
+}
+.ms-dl-track-name {
+  flex: 1;
+  min-width: 0;
+  color: #d4d4d4;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-dl-track-artist {
+  color: #757575;
+  font-size: 11px;
+  max-width: 30%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-dl-track .ms-dl-btn {
+  height: 24px;
+  padding: 0 10px;
+  font-size: 10px;
+}
+
+.ms-dl-more {
+  display: flex;
+  justify-content: center;
+  padding: 18px 0 4px;
+}
+
+.ms-dl-empty {
+  padding: 80px 0;
+  text-align: center;
+  color: #656565;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.ms-dl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 30px;
+  flex: none;
+  color: #656565;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ms-dl-foot a {
+  color: var(--ms-muted);
+  text-decoration: none;
+}
+.ms-dl-foot a:hover {
+  color: var(--ms-accent);
+}
+
+/* ---------- Streaming exclusives ---------- */
+.ms-dz-panel {
+  width: min(1040px, 94vw);
+}
+.ms-dz-note {
+  margin: 14px 6px 18px;
+  padding: 12px 14px;
+  color: #979797;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+  border-left: 2px solid var(--ms-accent-dim);
+  background: rgba(235, 235, 235, 0.04);
+}
+
+.ms-dz-artist {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 6px 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--ms-line);
+  background: rgba(255, 255, 255, 0.02);
+}
+.ms-dz-avatar {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ms-dz-who {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.ms-dz-who-name {
+  color: #eef2f6;
+  font-family: "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+.ms-dz-who-sub {
+  color: var(--ms-muted);
+  font-size: 9.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.ms-dz-who-link {
+  flex: none;
+  margin-left: auto;
+  padding: 4px 9px;
+  color: var(--ms-accent);
+  font-size: 9.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(235, 235, 235, 0.28);
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.ms-dz-who-link:hover {
+  color: #f7f7f7;
+  border-color: rgba(235, 235, 235, 0.65);
+  background: rgba(235, 235, 235, 0.1);
+}
+
+.ms-dz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 16px;
+  padding: 0 6px 10px;
+}
+.ms-dz-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.02);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.ms-dz-card:hover,
+.ms-dz-card:focus-visible {
+  outline: none;
+  border-color: var(--ms-accent-dim);
+  background: rgba(235, 235, 235, 0.06);
+  transform: translateY(-2px);
+}
+.ms-dz-card-art {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #101010;
+}
+.ms-dz-card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.ms-dz-card:hover .ms-dz-card-art img {
+  transform: scale(1.045);
+}
+.ms-dz-card-badge {
+  position: absolute;
+  left: 7px;
+  bottom: 7px;
+  padding: 1px 6px;
+  color: #f3f3f3;
+  font-size: 8.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background: rgba(9, 9, 9, 0.84);
+  border: 1px solid rgba(235, 235, 235, 0.34);
+}
+.ms-dz-card-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #eef2f6;
+  font-family: "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.ms-dz-card-artists {
+  color: var(--ms-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-dz-card-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 2px;
+  color: #6f6f6f;
+  font-family: "Geometos", monospace;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+}
+
+.ms-dz-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 6px 16px;
+  padding: 5px 10px 5px 3px;
+  color: var(--ms-muted);
+  font-family: inherit;
+  font-size: 9.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.ms-dz-back svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ms-dz-back:hover {
+  color: var(--ms-accent);
+  border-color: var(--ms-accent-dim);
+}
+
+.ms-dz-album {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  margin: 0 6px 22px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.ms-dz-album-art {
+  width: 176px;
+  height: 176px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #101010;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+.ms-dz-album-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ms-dz-album-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.ms-dz-album-kicker {
+  color: var(--ms-accent);
+  font-family: "Geometos", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+.ms-dz-album-name {
+  margin: 0;
+  color: #f4f8fb;
+  font-family: "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.ms-dz-album-artists {
+  color: #b7b7b7;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+.ms-dz-album-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: #787878;
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.ms-dz-album-meta .is-lock {
+  color: #939393;
+}
+.ms-dz-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.ms-dz-link {
+  display: inline-block;
+  padding: 4px 10px;
+  color: #c0c0c0;
+  font-size: 9.5px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.ms-dz-link:hover {
+  color: var(--ms-accent);
+  border-color: rgba(235, 235, 235, 0.45);
+  background: rgba(235, 235, 235, 0.07);
+}
+
+.ms-dz-tracks {
+  display: flex;
+  flex-direction: column;
+  margin: 0 6px;
+}
+.ms-dz-track {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.ms-dz-track-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+}
+.ms-dz-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0;
+  color: var(--ms-accent);
+  cursor: pointer;
+  border: 1px solid rgba(235, 235, 235, 0.28);
+  background: rgba(235, 235, 235, 0.06);
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.ms-dz-play:hover {
+  border-color: rgba(235, 235, 235, 0.7);
+  background: rgba(235, 235, 235, 0.15);
+}
+.ms-dz-play:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.ms-dz-play.is-playing {
+  color: #111111;
+  background: var(--ms-accent);
+  border-color: var(--ms-accent);
+}
+.ms-dz-play svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  stroke: none;
+}
+.ms-dz-track-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.ms-dz-track-name {
+  color: #eef2f6;
+  font-family: "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-dz-track-info {
+  color: var(--ms-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-dz-track-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.ms-dz-track-links .ms-dl-tag {
+  display: inline-block;
+  margin: 0;
+  padding: 1px 6px;
+  color: #ff6b6b;
+  font-size: 8.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 92, 92, 0.35);
+}
+
+.ms-dz-media {
+  padding: 0 0 18px 54px;
+}
+.ms-dz-frame {
+  width: min(720px, 100%);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #000;
+}
+.ms-dz-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ms-dz-media-foot {
+  margin-top: 7px;
+  color: #686868;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.ms-dz-foot-note {
+  margin: 16px 6px 4px;
+  color: #636363;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+}
+
+/* ---------- toast ---------- */
+.ms-dl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  z-index: 2147483200;
+  transform: translate(-50%, 16px);
+  max-width: 80vw;
+  padding: 12px 22px;
+  color: var(--ms-text);
+  font-family: "Sans-Regular", "SourceHanSansCN-Regular", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  border: 1px solid var(--ms-accent-dim);
+  background: rgba(9, 9, 9, 0.96);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.ms-dl-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.ms-dl-toast.is-error {
+  border-color: rgba(255, 110, 110, 0.5);
+  color: #ffb4b4;
+}
+
+/* ---------- docked now-playing column ----------
+   A fixed full-height column on the right replaces the old bottom strip.  While
+   it is expanded the page is inset by the same width, so the two sit flush
+   side-by-side with no gap and the site is never covered. */
+.ms-nowplaying {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 2147483050;
+  display: flex;
+  flex-direction: column;
+  width: var(--ms-np-w);
+  box-sizing: border-box;
+  color: var(--ms-text);
+  font-family: "Sans-Regular", "SourceHanSansCN-Regular", sans-serif;
+  background: linear-gradient(180deg, rgb(13, 13, 13) 0%, rgb(6, 8, 11) 100%);
+  border-left: 1px solid rgba(235, 235, 235, 0.14);
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.38);
+  transform: translateX(102%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  user-select: none;
+}
+.ms-nowplaying.is-show {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+html.ms-np-docked body {
+  padding-right: var(--ms-np-w);
+}
+
+/* Hide the site itself, leaving the now-playing panel visible.  The panel
+   expands to fill the window and a restore tab stays on the left edge. */
+html.ms-np-focus body {
+  padding-right: 0;
+}
+
+html.ms-np-focus #root {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.ms-np-focus .ms-nowplaying {
+  width: 100%;
+}
+
+html.ms-np-focus .ms-np-collapse {
+  display: none;
+}
+
+html.ms-np-focus .ms-np-reopen.is-show {
+  right: auto;
+  left: 0;
+  border-right: 1px solid rgba(235, 235, 235, 0.18);
+  border-radius: 0 4px 4px 0;
+}
+
+/* The native shell reserves a 32px drag strip above the page; start the dock
+   below it so the cover and title are never hidden behind the window bar. */
+html.ms-native .ms-nowplaying {
+  top: 32px;
+}
+
+.ms-np-collapse,
+.ms-np-reopen {
+  position: fixed;
+  top: 50%;
+  z-index: 2147483051;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 54px;
+  margin: 0;
+  padding: 0;
+  color: #b8b8b8;
+  background: #0b0e12;
+  border: 1px solid rgba(235, 235, 235, 0.18);
+  outline: none;
+  cursor: default;
+  transform: translateY(-50%);
+  transition: color 0.2s ease, background 0.2s ease, right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ms-np-collapse {
+  right: 0;
+  border-right: 0;
+  border-radius: 4px 0 0 4px;
+}
+.ms-np-reopen {
+  right: -18px;
+  border-right: 0;
+  border-radius: 4px 0 0 4px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ms-np-reopen.is-show {
+  right: 0;
+  opacity: 1;
+  pointer-events: auto;
+}
+.ms-np-collapse svg,
+.ms-np-reopen svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.ms-np-collapse:hover,
+.ms-np-reopen:hover {
+  color: var(--ms-accent);
+  background: rgba(235, 235, 235, 0.12);
+}
+
+.ms-np-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 20px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ms-np-cover {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #101010;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.2s ease;
+}
+.ms-np-cover:active {
+  transform: scale(0.97);
+}
+.ms-np-cover-fallback {
+  color: #414141;
+  font-family: "Geometos", sans-serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.ms-np-cover.has-cover .ms-np-cover-fallback {
+  display: none;
+}
+
+.ms-np-meta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.ms-np-kicker {
+  color: var(--ms-accent);
+  font-family: "Geometos", monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.ms-np-title {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: #eef2f6;
+  font-family: "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.ms-np-title-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-np-title-suffix {
+  flex: none;
+  margin-left: 4px;
+  color: #888;
+  font-family: "Sans-Regular", "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  font-weight: normal;
+}
+.ms-np-title-edit {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 5px;
+  padding: 0;
+  color: #8a8a8a;
+  background: transparent;
+  border: 0;
+  outline: none;
+  opacity: 0;
+  cursor: pointer;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+.ms-np-meta:hover .ms-np-title-edit,
+.ms-np-title-edit:focus-visible,
+.ms-np-title.is-editing .ms-np-title-edit {
+  opacity: 1;
+}
+.ms-np-title-edit:hover {
+  color: var(--ms-accent);
+}
+.ms-np-title-edit svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.ms-np-title-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  color: #eef2f6;
+  background: #14161a;
+  border: 1px solid var(--ms-accent-dim, rgba(235, 235, 235, 0.35));
+  border-radius: 2px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+}
+.ms-np-artist {
+  color: var(--ms-muted);
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-np-meta:hover .ms-np-title,
+.ms-np-meta:focus-visible .ms-np-title {
+  color: var(--ms-accent);
+}
+.ms-np-meta:focus-visible {
+  outline: none;
+}
+.ms-np-meta:focus-visible .ms-np-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ms-np-progress {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 20px 2px;
+}
+.ms-np-time {
+  flex: none;
+  width: 36px;
+  color: #868686;
+  font-family: "Geometos", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+.ms-np-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 12px;
+  cursor: pointer;
+}
+.ms-np-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: rgba(255, 255, 255, 0.09);
+}
+.ms-np-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  width: 0;
+  background: var(--ms-accent);
+  pointer-events: none;
+  transition: width 0.35s linear;
+}
+.ms-np-track:hover .ms-np-fill {
+  background: #ededed;
+}
+
+.ms-np-controls {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 20px 6px;
+}
+.ms-np-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b0b0b0;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease,
+    transform 0.12s ease;
+}
+.ms-np-btn:active {
+  transform: scale(0.96);
+}
+.ms-np-btn:hover {
+  color: var(--ms-accent);
+  border-color: var(--ms-accent-dim);
+  background: rgba(235, 235, 235, 0.06);
+}
+.ms-np-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ms-np-toggle {
+  width: 46px;
+  height: 46px;
+  color: var(--ms-accent);
+  border-color: rgba(235, 235, 235, 0.35);
+  background: rgba(235, 235, 235, 0.07);
+}
+.ms-np-toggle:hover {
+  color: #f7f7f7;
+  background: rgba(235, 235, 235, 0.16);
+  border-color: rgba(235, 235, 235, 0.7);
+}
+.ms-np-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  stroke: none;
+}
+.ms-np-dl {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+}
+.ms-np-dl svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ms-np-volume {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 12px;
+}
+.ms-np-mute {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+.ms-np-mute svg {
+  width: 15px;
+  height: 15px;
+}
+.ms-np-mute.is-muted {
+  color: var(--ms-muted);
+}
+.ms-np-vtrack {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 12px;
+  cursor: pointer;
+}
+.ms-np-vtrack::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.ms-np-vfill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  width: 100%;
+  background: var(--ms-accent);
+  pointer-events: none;
+  transition: width 0.18s ease;
+}
+.ms-np-vtrack:hover .ms-np-vfill {
+  background: #ffffff;
+}
+.ms-np-vtext {
+  flex: none;
+  width: 36px;
+  color: var(--ms-muted);
+  font-family: "Geometos", monospace;
+  font-size: 9px;
+  letter-spacing: 0.6px;
+  text-align: right;
+}
+
+/* Lyrics and the album track list share one pane: two tabs instead of two
+   stacked blocks, so whichever is open gets the full remaining height. */
+.ms-np-tabs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ms-np-tabbar {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ms-np-tab {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 4px 10px;
+  border: 0;
+  background: transparent;
+  color: #797979;
+  font-family: "Geometos", monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.ms-np-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+.ms-np-tab:hover {
+  color: #d5d5d5;
+}
+.ms-np-tab.is-active {
+  color: var(--ms-accent);
+}
+.ms-np-tab.is-active::after {
+  background: var(--ms-accent);
+}
+.ms-np-tab-count {
+  color: #626262;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.ms-np-tab.is-active .ms-np-tab-count {
+  color: rgba(235, 235, 235, 0.68);
+}
+
+.ms-np-panes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ms-np-pane {
+  flex: 1;
+  min-height: 0;
+  display: none;
+  flex-direction: column;
+}
+.ms-np-pane.is-active {
+  display: flex;
+}
+
+.ms-np-lyrics {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 20px 26px;
+  scroll-behavior: smooth;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 20px), transparent 100%);
+}
+.ms-np-lyrics::-webkit-scrollbar,
+.ms-np-playlist::-webkit-scrollbar {
+  width: 5px;
+}
+.ms-np-lyrics::-webkit-scrollbar-track,
+.ms-np-playlist::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ms-np-lyrics::-webkit-scrollbar-thumb,
+.ms-np-playlist::-webkit-scrollbar-thumb {
+  background: rgba(235, 235, 235, 0.16);
+}
+.ms-np-lyric {
+  padding: 4px 0;
+  color: #737373;
+  font-size: 12.5px;
+  line-height: 1.55;
+  letter-spacing: 0.2px;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+.ms-np-lyric.is-translation {
+  padding-top: 0;
+  color: #616161;
+  font-size: 11px;
+}
+.ms-np-lyric.is-untimed {
+  color: #989898;
+}
+.ms-np-lyric.is-active {
+  color: #eef2f6;
+}
+.ms-np-lyric.is-translation.is-active {
+  color: #a4a4a4;
+}
+.ms-np-lyrics-empty {
+  padding: 6px 0;
+  color: #656565;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
+.ms-np-list-head {
+  flex: none;
+  padding: 10px 20px 6px;
+}
+.ms-np-list-album {
+  color: #eef2f6;
+  font-family: "Sans-Bold", "SourceHanSansCN-Bold", sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-np-playlist {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 0 16px;
+}
+.ms-np-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 20px;
+  border: 0;
+  background: transparent;
+  color: #c0c0c0;
+  font-family: "Sans-Regular", "SourceHanSansCN-Regular", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.ms-np-row:hover,
+.ms-np-row:focus-visible {
+  background: rgba(235, 235, 235, 0.08);
+  color: #eef2f6;
+  outline: none;
+}
+.ms-np-row.is-current {
+  color: #eef2f6;
+}
+.ms-np-row.is-current::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--ms-accent);
+}
+.ms-np-row-no {
+  flex: none;
+  width: 20px;
+  color: #626262;
+  font-family: "Geometos", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-align: right;
+}
+.ms-np-row.is-current .ms-np-row-no {
+  color: var(--ms-accent);
+}
+.ms-np-row-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-np-row-dur {
+  flex: none;
+  color: #747474;
+  font-family: "Geometos", monospace;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+.ms-np-list-empty {
+  padding: 10px 0;
+  color: #656565;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+/* The home hero keeps its original Chinese copy.  Only the animated 2em
+   text-shadow "ghost" is removed; font, size, spacing and wrapping stay as the
+   site designed them. */
+.pageIndex___2HOo7 .container___2LPgB .slideText___3-T50 .inner___1NlJH {
+  text-shadow: none !important;
+}
+
+@media (max-width: 720px) {
+  .ms-dl-launcher {
+    right: 16px;
+    bottom: 16px;
+    height: 42px;
+    padding: 0 14px;
+  }
+  .ms-dl-head {
+    padding: 18px 18px 14px;
+  }
+  .ms-dl-toolbar {
+    flex-wrap: wrap;
+    padding: 12px 18px;
+  }
+  .ms-dl-body {
+    padding: 4px 10px 16px;
+  }
+  .ms-dl-cover,
+  .ms-dl-cover-fallback {
+    width: 38px;
+    height: 38px;
+  }
+  .ms-dl-tracks {
+    padding-left: 12px;
+  }
+  .ms-dl-track-artist {
+    display: none;
+  }
+  .ms-dl-foot {
+    padding: 10px 18px;
+  }
+  .ms-dz-note {
+    margin: 10px 4px 14px;
+    padding: 10px 12px;
+  }
+  .ms-dz-artist {
+    margin: 0 4px 16px;
+    padding: 10px 12px;
+  }
+  .ms-dz-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0 4px 8px;
+  }
+  .ms-dz-card {
+    padding: 7px;
+  }
+  .ms-dz-album {
+    align-items: flex-start;
+    gap: 14px;
+    margin: 0 4px 18px;
+    padding-bottom: 18px;
+  }
+  .ms-dz-album-art {
+    width: 104px;
+    height: 104px;
+  }
+  .ms-dz-album-name {
+    font-size: 18px;
+  }
+  .ms-dz-tracks {
+    margin: 0 4px;
+  }
+  .ms-dz-track-main {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ms-dz-track-links {
+    width: 100%;
+    padding-left: 50px;
+    box-sizing: border-box;
+  }
+  .ms-dz-track-links .ms-dz-link {
+    display: none;
+  }
+  .ms-dz-media {
+    padding: 0 0 14px;
+  }
+}
+
+/* Keep the site's vertical volume slider visually aligned with the shared
+   Now Playing volume state when the sidebar mutes or changes it. */
+.volumePanel___n4eWU.ms-volume-muted .rc-slider-track,
+.volumePanel___n4eWU.ms-volume-muted .rc-slider-handle {
+  opacity: 0.45;
+}
+
+@keyframes ms-np-editor-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ms-np-title-input {
+  animation: ms-np-editor-in 0.16s ease-out backwards;
+}
+

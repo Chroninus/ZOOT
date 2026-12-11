@@ -1,0 +1,1147 @@
+{
+  "source": "https://raw.githubusercontent.com/arkpedia/arkpedia-data/main/source/data/regional-schedules.json",
+  "generated": "2026-12-02T09:55:31",
+  "events": {
+    "1stact": {
+      "id": "1stact",
+      "name": "[Side Story] Grani and the Knights' Treasure",
+      "start": "2019-05-30",
+      "end": "2019-06-13",
+      "cnRange": "2019/05/30–2019/06/13",
+      "enName": "Grani and the Knights' Treasure",
+      "enStart": "2020-02-05T23:00:00.000Z",
+      "enEnd": "2020-02-19T11:00:00.000Z"
+    },
+    "act10d5": {
+      "id": "act10d5",
+      "name": "[Story Collection] Children of Ursus",
+      "start": "2020-06-18",
+      "end": "2020-06-25",
+      "cnRange": "2020/06/18–2020/06/25",
+      "enName": "Children of Ursus",
+      "enStart": "2020-09-29T12:00:00.000Z",
+      "enEnd": "2020-10-09T11:00:00.000Z"
+    },
+    "act10mini": {
+      "id": "act10mini",
+      "name": "[Story Collection] A Light Spark in Darkness",
+      "start": "2022-02-15",
+      "end": "2022-02-22",
+      "cnRange": "2022/02/15–2022/02/22",
+      "enName": "A Light Spark in Darkness",
+      "enStart": "2022-08-18T17:00:00.000Z",
+      "enEnd": "2022-08-25T11:00:00.000Z"
+    },
+    "act11d0": {
+      "id": "act11d0",
+      "name": "[Side Story] Twilight of Wolumonde",
+      "start": "2020-07-09",
+      "end": "2020-07-23",
+      "cnRange": "2020/07/09–2020/07/23",
+      "enName": "Twilight of Wolumonde",
+      "enStart": "2020-10-28T15:00:00.000Z",
+      "enEnd": "2020-11-11T11:00:00.000Z"
+    },
+    "act11d7": {
+      "id": "act11d7",
+      "name": "[Rerun] Heart of Surging Flame Rerun",
+      "start": "2020-08-11",
+      "end": "2020-08-25",
+      "cnRange": "2020/08/11–2020/08/25",
+      "enName": "Heart of Surging Flame - Rerun",
+      "enStart": "2021-01-20T17:00:00.000Z",
+      "enEnd": "2021-01-30T11:00:00.000Z"
+    },
+    "act11mini": {
+      "id": "act11mini",
+      "name": "[Story Collection] To Be Continued",
+      "start": "2022-07-19",
+      "end": "2022-07-26",
+      "cnRange": "2022/07/19–2022/07/26",
+      "enName": "To Be Continued",
+      "enStart": "2023-02-17T17:00:00.000Z",
+      "enEnd": "2023-02-24T11:00:00.000Z"
+    },
+    "act12d0": {
+      "id": "act12d0",
+      "name": "[Side Story] The Great Chief Returns",
+      "start": "2020-08-25",
+      "end": "2020-09-15",
+      "cnRange": "2020/08/25–2020/09/15",
+      "enName": "The Great Chief Returns",
+      "enStart": "2021-02-25T17:00:00.000Z",
+      "enEnd": "2021-03-11T11:00:00.000Z"
+    },
+    "act12mini": {
+      "id": "act12mini",
+      "name": "[Story Collection] An Obscure Wanderer",
+      "start": "2022-09-08",
+      "end": "2022-09-15",
+      "cnRange": "2022/09/08–2022/09/15",
+      "enName": "An Obscure Wanderer",
+      "enStart": "2023-03-31T17:00:00.000Z",
+      "enEnd": "2023-04-07T11:00:00.000Z"
+    },
+    "act12sre": {
+      "id": "act12sre",
+      "name": "[Side Story – Carnival] Dossoles Holiday",
+      "start": "2021-08-03",
+      "end": "2021-08-24",
+      "cnRange": "2021/08/03–2021/08/24",
+      "enName": "Dossoles Holiday",
+      "enStart": "2023-02-28T17:00:00.000Z",
+      "enEnd": "2023-03-10T11:00:00.000Z"
+    },
+    "act13d0": {
+      "id": "act13d0",
+      "name": "[Story Collection] Rewinding Breeze",
+      "start": "2020-09-24",
+      "end": "2020-10-01",
+      "cnRange": "2020/09/24–2020/10/01",
+      "enName": "Rewinding Breeze",
+      "enStart": "2021-03-25T17:00:00.000Z",
+      "enEnd": "2021-04-01T11:00:00.000Z"
+    },
+    "act13d2": {
+      "id": "act13d2",
+      "name": "[Rerun] Grani and the Knights' Treasure Rerun",
+      "start": "2020-10-01",
+      "end": "2020-10-15",
+      "cnRange": "2020/10/01–2020/10/15",
+      "enName": "Grani and the Knights' Treasure - Rerun",
+      "enStart": "2020-11-26T17:00:00.000Z",
+      "enEnd": "2020-12-06T11:00:00.000Z"
+    },
+    "act13d5": {
+      "id": "act13d5",
+      "name": "[Side Story] Maria Nearl",
+      "start": "2020-10-15",
+      "end": "2020-11-05",
+      "cnRange": "2020/10/15–2020/11/05",
+      "enName": "Maria Nearl",
+      "enStart": "2021-04-08T17:00:00.000Z",
+      "enEnd": "2021-04-22T11:00:00.000Z"
+    },
+    "act13mini": {
+      "id": "act13mini",
+      "name": "[Story Collection – Crossover] It's Been A While",
+      "start": "2022-09-15",
+      "end": "2022-09-22",
+      "cnRange": "2022/09/15–2022/09/22",
+      "enName": "It's Been a While",
+      "enStart": "2023-04-07T17:00:00.000Z",
+      "enEnd": "2023-04-14T11:00:00.000Z"
+    },
+    "act13sre": {
+      "id": "act13sre",
+      "name": "[Rerun] Near Light Rerun",
+      "start": "2022-09-22",
+      "end": "2022-10-06",
+      "cnRange": "2022/09/22–2022/10/06",
+      "enName": "Near Light - Rerun",
+      "enStart": "2023-04-14T17:00:00.000Z",
+      "enEnd": "2023-04-24T11:00:00.000Z"
+    },
+    "act14d7": {
+      "id": "act14d7",
+      "name": "[Rerun] Code of Brawl Rerun",
+      "start": "2020-12-01",
+      "end": "2020-12-11",
+      "cnRange": "2020/12/01–2020/12/11",
+      "enName": "Code of Brawl - Rerun",
+      "enStart": "2021-05-14T17:00:00.000Z",
+      "enEnd": "2021-05-24T11:00:00.000Z"
+    },
+    "act14mini": {
+      "id": "act14mini",
+      "name": "[Story Collection] A Death in Chunfen",
+      "start": "2023-02-14",
+      "end": "2023-02-21",
+      "cnRange": "2023/02/14–2023/02/21",
+      "enName": "A Death in Chunfen",
+      "enStart": "2023-08-22T17:00:00.000Z",
+      "enEnd": "2023-08-29T11:00:00.000Z"
+    },
+    "act14sre": {
+      "id": "act14sre",
+      "name": "[Rerun] Break the Ice Rerun",
+      "start": "2022-12-01",
+      "end": "2022-12-15",
+      "cnRange": "2022/12/01–2022/12/15",
+      "enName": "Break the Ice - Rerun",
+      "enStart": "2023-06-13T17:00:00.000Z",
+      "enEnd": "2023-06-23T11:00:00.000Z"
+    },
+    "act15d0": {
+      "id": "act15d0",
+      "name": "[Side Story] Mansfield Break",
+      "start": "2020-12-17",
+      "end": "2021-01-07",
+      "cnRange": "2020/12/17–2021/01/07",
+      "enName": "Mansfield Break",
+      "enStart": "2021-06-22T17:00:00.000Z",
+      "enEnd": "2021-07-06T11:00:00.000Z"
+    },
+    "act15d5": {
+      "id": "act15d5",
+      "name": "[Story Collection] Beyond Here",
+      "start": "2021-01-05",
+      "end": "2021-01-12",
+      "cnRange": "2021/01/05–2021/01/12",
+      "enName": "Beyond Here",
+      "enStart": "2021-07-06T17:00:00.000Z",
+      "enEnd": "2021-07-13T11:00:00.000Z"
+    },
+    "act15mini": {
+      "id": "act15mini",
+      "name": "[Story Collection] The Black Forest Wills A Dream",
+      "start": "2023-07-06",
+      "end": "2023-07-13",
+      "cnRange": "2023/07/06–2023/07/13",
+      "enName": "The Black Forest Wills A Dream",
+      "enStart": "2024-02-27T17:00:00.000Z",
+      "enEnd": "2024-03-05T11:00:00.000Z"
+    },
+    "act15sre": {
+      "id": "act15sre",
+      "name": "[Rerun] Invitation to Wine Rerun",
+      "start": "2023-01-01",
+      "end": "2023-01-15",
+      "cnRange": "2023/01/01–2023/01/15",
+      "enName": "Invitation to Wine - Rerun",
+      "enStart": "2023-08-11T17:00:00.000Z",
+      "enEnd": "2023-08-21T11:00:00.000Z"
+    },
+    "act16d5": {
+      "id": "act16d5",
+      "name": "[Side Story – Festival] Who is Real",
+      "start": "2021-02-05",
+      "end": "2021-02-19",
+      "cnRange": "2021/02/05–2021/02/19",
+      "enName": "Who Is Real",
+      "enStart": "2021-07-30T17:00:00.000Z",
+      "enEnd": "2021-08-13T11:00:00.000Z"
+    },
+    "act16mini": {
+      "id": "act16mini",
+      "name": "[Story Collection] To the Grinning Valley",
+      "start": "2024-01-09",
+      "end": "2024-01-16",
+      "cnRange": "2024/01/09–2024/01/16",
+      "enName": "To the Grinning Valley",
+      "enStart": "2024-07-09T17:00:00.000Z",
+      "enEnd": "2024-07-16T11:00:00.000Z"
+    },
+    "act16sre": {
+      "id": "act16sre",
+      "name": "[Rerun] Guide Ahead Rerun",
+      "start": "2023-02-21",
+      "end": "2023-03-03",
+      "cnRange": "2023/02/21–2023/03/03",
+      "enName": "Guide Ahead - Rerun",
+      "enStart": "2023-09-21T17:00:00.000Z",
+      "enEnd": "2023-10-01T11:00:00.000Z"
+    },
+    "act17d0": {
+      "id": "act17d0",
+      "name": "[Side Story – Crossover] Operation Originium Dust",
+      "start": "2021-03-09",
+      "end": "2021-03-23",
+      "cnRange": "2021/03/09–2021/03/23",
+      "enName": "Operation Originium Dust",
+      "enStart": "2021-08-18T17:00:00.000Z",
+      "enEnd": "2021-09-01T11:00:00.000Z"
+    },
+    "act17d5": {
+      "id": "act17d5",
+      "name": "[Rerun] Darknights Memoir Rerun",
+      "start": "2021-03-30",
+      "end": "2021-04-13",
+      "cnRange": "2021/03/30–2021/04/13",
+      "enName": "Darknights Memoir - Rerun",
+      "enStart": "2021-09-07T17:00:00.000Z",
+      "enEnd": "2021-09-17T11:00:00.000Z"
+    },
+    "act17mini": {
+      "id": "act17mini",
+      "name": "[Story Collection] A Kazdelian Rescue",
+      "start": "2024-07-09",
+      "end": "2024-07-16",
+      "cnRange": "2024/07/09–2024/07/16",
+      "enName": "A Kazdelian Rescue",
+      "enStart": "2025-02-07T17:00:00.000Z",
+      "enEnd": "2025-02-14T11:00:00.000Z"
+    },
+    "act17sre": {
+      "id": "act17sre",
+      "name": "[Rerun] Stultifera Navis Rerun",
+      "start": "2023-04-20",
+      "end": "2023-04-30",
+      "cnRange": "2023/04/20–2023/04/30",
+      "enName": "Stultifera Navis - Rerun",
+      "enStart": "2023-11-28T17:00:00.000Z",
+      "enEnd": "2023-12-08T11:00:00.000Z"
+    },
+    "act18d0": {
+      "id": "act18d0",
+      "name": "[Intermezzo] A Walk in the Dust",
+      "start": "2021-04-15",
+      "end": "2021-04-29",
+      "cnRange": "2021/04/15–2021/04/29",
+      "enName": "A Walk in the Dust",
+      "enStart": "2021-09-30T17:00:00.000Z",
+      "enEnd": "2021-10-14T11:00:00.000Z"
+    },
+    "act18d3": {
+      "id": "act18d3",
+      "name": "[Intermezzo – Celebration] Under Tides",
+      "start": "2021-05-01",
+      "end": "2021-05-15",
+      "cnRange": "2021/05/01–2021/05/15",
+      "enName": "Under Tides",
+      "enStart": "2021-10-21T17:00:00.000Z",
+      "enEnd": "2021-11-04T11:00:00.000Z"
+    },
+    "act18mini": {
+      "id": "act18mini",
+      "name": "[Story Collection] See You Soon",
+      "start": "2025-02-14",
+      "end": "2025-02-21",
+      "cnRange": "2025/02/14–2025/02/21",
+      "enName": "See You Soon",
+      "enStart": "2025-08-07T17:00:00.000Z",
+      "enEnd": "2025-08-14T11:00:00.000Z"
+    },
+    "act18sre": {
+      "id": "act18sre",
+      "name": "[Rerun] Lingering Echoes Rerun",
+      "start": "2023-06-20",
+      "end": "2023-06-30",
+      "cnRange": "2023/06/20–2023/06/30",
+      "enName": "Lingering Echoes - Rerun",
+      "enStart": "2024-01-05T17:00:00.000Z",
+      "enEnd": "2024-01-15T11:00:00.000Z"
+    },
+    "act19mini": {
+      "id": "act19mini",
+      "name": "[Story Collection] Fantasy in the Mirage",
+      "start": "2025-07-08",
+      "end": "2025-07-15",
+      "cnRange": "2025/07/08–2025/07/15",
+      "enName": "Fantasy in the Mirage",
+      "enStart": "2025-12-11T15:00:00.000Z",
+      "enEnd": "2025-12-18T11:00:00.000Z"
+    },
+    "act19side": {
+      "id": "act19side",
+      "name": "[Side Story] Dorothy's Vision",
+      "start": "2022-07-05",
+      "end": "2022-07-19",
+      "cnRange": "2022/07/05–2022/07/19",
+      "enName": "Dorothy's Vision",
+      "enStart": "2023-03-14T17:00:00.000Z",
+      "enEnd": "2023-03-28T11:00:00.000Z"
+    },
+    "act1arcade": {
+      "id": "act1arcade",
+      "name": "Poly Vision Museum",
+      "start": "2024-12-29",
+      "end": "2025-01-12",
+      "cnRange": "2024/12/29–2025/01/12",
+      "enName": "Poly Vision Museum",
+      "enStart": "2025-06-12T17:00:00.000Z",
+      "enEnd": "2025-06-26T11:00:00.000Z"
+    },
+    "act1autochess": {
+      "id": "act1autochess",
+      "name": "Stronghold Protocol Alliance",
+      "start": "2025-11-14",
+      "end": "2025-12-12",
+      "cnRange": "2025/11/14–2025/12/12",
+      "enName": "Stronghold Protocol: Alliance",
+      "enStart": "2026-04-28T16:00:00.000Z",
+      "enEnd": "2026-05-26T11:00:00.000Z"
+    },
+    "act1break": {
+      "id": "act1break",
+      "name": "Vector Breakthrough Inorganic Matters",
+      "start": "2025-05-15",
+      "end": "2025-06-05",
+      "cnRange": "2025/05/15–2025/06/05",
+      "enName": "Vector Breakthrough - Inorganic Matters",
+      "enStart": "2025-10-30T15:00:00.000Z",
+      "enEnd": "2025-11-20T11:00:00.000Z"
+    },
+    "act1enemyduel": {
+      "id": "act1enemyduel",
+      "name": "Duel Channel: Green Grassville",
+      "start": "2025-04-26",
+      "end": "2025-05-12",
+      "cnRange": "2025/04/26–2025/05/12",
+      "enName": "Duel Channel: Green Grassville",
+      "enStart": "2025-10-14T15:00:00.000Z",
+      "enEnd": "2025-10-30T11:00:00.000Z"
+    },
+    "act1football": {
+      "id": "act1football",
+      "name": "Positional Football Championship",
+      "start": "2026-06-08",
+      "end": "2026-06-22",
+      "cnRange": "2026/06/08–2026/06/22",
+      "enName": "Positional Football Championship",
+      "enStart": "2026-11-23T15:00:00.000Z",
+      "enEnd": "2026-12-07T11:00:00.000Z"
+    },
+    "act1mainss": {
+      "id": "act1mainss",
+      "name": "[Celebration] Absolved Will Be the Seekers",
+      "start": "2024-05-01",
+      "end": "2024-05-15",
+      "cnRange": "2024/05/01–2024/05/15",
+      "enName": "Absolved Will Be the Seekers",
+      "enStart": "2024-10-31T17:00:00.000Z",
+      "enEnd": "2024-11-14T11:00:00.000Z"
+    },
+    "act1multi": {
+      "id": "act1multi",
+      "name": "Icebreaker Games #1",
+      "start": "2025-03-20",
+      "end": "2025-04-10",
+      "cnRange": "2025/03/20–2025/04/10",
+      "enName": "Icebreaker Games #1",
+      "enStart": "2025-09-04T17:00:00.000Z",
+      "enEnd": "2025-09-25T11:00:00.000Z"
+    },
+    "act1vautochess": {
+      "id": "act1vautochess",
+      "name": "Stronghold Protocol",
+      "start": "2024-11-15",
+      "end": "2024-11-29",
+      "cnRange": "2024/11/15–2024/11/29",
+      "enName": "Stronghold Protocol",
+      "enStart": "2025-05-08T17:00:00.000Z",
+      "enEnd": "2025-05-22T11:00:00.000Z"
+    },
+    "act1vecb": {
+      "id": "act1vecb",
+      "name": "Vector Breakthrough",
+      "start": "2024-09-27",
+      "end": "2024-10-11",
+      "cnRange": "2024/09/27–2024/10/11",
+      "enName": "Vector Breakthrough",
+      "enStart": "2025-03-25T17:00:00.000Z",
+      "enEnd": "2025-04-08T11:00:00.000Z"
+    },
+    "act1vhalfidle": {
+      "id": "act1vhalfidle",
+      "name": "Rebuilding Mandate",
+      "start": "2025-09-25",
+      "end": "2025-10-16",
+      "cnRange": "2025/09/25–2025/10/16",
+      "enName": "Rebuilding Mandate",
+      "enStart": "2026-03-06T15:00:00.000Z",
+      "enEnd": "2026-03-27T11:00:00.000Z"
+    },
+    "act20mini": {
+      "id": "act20mini",
+      "name": "[Story Collection] Crossing",
+      "start": "2026-03-10",
+      "end": "2026-03-17",
+      "cnRange": "2026/03/10–2026/03/17",
+      "enName": "Crossing",
+      "enStart": "2026-08-13T15:00:00.000Z",
+      "enEnd": "2026-08-20T11:00:00.000Z"
+    },
+    "act20side": {
+      "id": "act20side",
+      "name": "[Side Story – Carnival] Ideal City: Endless Carnival",
+      "start": "2022-08-11",
+      "end": "2022-09-01",
+      "cnRange": "2022/08/11–2022/09/01",
+      "enName": "Ideal City: Endless Carnival",
+      "enStart": "2023-01-13T17:00:00.000Z",
+      "enEnd": "2023-02-03T11:00:00.000Z"
+    },
+    "act21side": {
+      "id": "act21side",
+      "name": "[Side Story – Celebration] IL Siracusano",
+      "start": "2022-11-01",
+      "end": "2022-11-22",
+      "cnRange": "2022/11/01–2022/11/22",
+      "enName": "IL Siracusano",
+      "enStart": "2023-05-23T17:00:00.000Z",
+      "enEnd": "2023-06-13T11:00:00.000Z"
+    },
+    "act22side": {
+      "id": "act22side",
+      "name": "[Side Story] What the Firelight Casts",
+      "start": "2022-12-15",
+      "end": "2022-12-29",
+      "cnRange": "2022/12/15–2022/12/29",
+      "enName": "What the Firelight Casts",
+      "enStart": "2023-07-13T17:00:00.000Z",
+      "enEnd": "2023-07-27T11:00:00.000Z"
+    },
+    "act23side": {
+      "id": "act23side",
+      "name": "[Side Story – Festival] Where Vernal Winds Will Never Blow",
+      "start": "2023-01-17",
+      "end": "2023-01-31",
+      "cnRange": "2023/01/17–2023/01/31",
+      "enName": "Where Vernal Winds Will Never Blow",
+      "enStart": "2023-07-28T17:00:00.000Z",
+      "enEnd": "2023-08-11T11:00:00.000Z"
+    },
+    "act23sre": {
+      "id": "act23sre",
+      "name": "[Rerun] Where Vernal Winds Will Never Blow Rerun",
+      "start": "2024-01-18",
+      "end": "2024-01-28",
+      "cnRange": "2024/01/18–2024/01/28",
+      "enName": "Where Vernal Winds Will Never Blow - Rerun",
+      "enStart": "2024-07-18T17:00:00.000Z",
+      "enEnd": "2024-07-28T11:00:00.000Z"
+    },
+    "act24side": {
+      "id": "act24side",
+      "name": "[Side Story – Crossover] A Flurry to the Flame",
+      "start": "2023-03-07",
+      "end": "2023-03-21",
+      "cnRange": "2023/03/07–2023/03/21",
+      "enName": "A Flurry to the Flame",
+      "enStart": "2023-09-07T17:00:00.000Z",
+      "enEnd": "2023-09-21T11:00:00.000Z"
+    },
+    "act24sre": {
+      "id": "act24sre",
+      "name": "[Rerun] A Flurry to the Flame Rerun",
+      "start": "2026-06-15",
+      "end": "2026-06-25",
+      "cnRange": "2026/06/15–2026/06/25",
+      "enName": "A Flurry to the Flame - Rerun",
+      "enStart": "2026-11-30T15:00:00.000Z",
+      "enEnd": "2026-12-10T11:00:00.000Z"
+    },
+    "act25side": {
+      "id": "act25side",
+      "name": "[Intermezzo – Celebration] Lone Trail",
+      "start": "2023-05-01",
+      "end": "2023-05-22",
+      "cnRange": "2023/05/01–2023/05/22",
+      "enName": "Lone Trail",
+      "enStart": "2023-11-07T17:00:00.000Z",
+      "enEnd": "2023-11-28T11:00:00.000Z"
+    },
+    "act25sre": {
+      "id": "act25sre",
+      "name": "[Rerun] Lone Trail Rerun",
+      "start": "2024-05-24",
+      "end": "2024-06-03",
+      "cnRange": "2024/05/24–2024/06/03",
+      "enName": "Lone Trail - Rerun",
+      "enStart": "2024-11-21T17:00:00.000Z",
+      "enEnd": "2024-12-01T11:00:00.000Z"
+    },
+    "act26side": {
+      "id": "act26side",
+      "name": "[Side Story] Hortus de Escapismo",
+      "start": "2023-06-08",
+      "end": "2023-06-22",
+      "cnRange": "2023/06/08–2023/06/22",
+      "enName": "Hortus de Escapismo",
+      "enStart": "2023-12-21T17:00:00.000Z",
+      "enEnd": "2024-01-04T11:00:00.000Z"
+    },
+    "act27side": {
+      "id": "act27side",
+      "name": "[Side Story – Carnival] So Long, Adele: Home Away From Home",
+      "start": "2023-08-01",
+      "end": "2023-08-22",
+      "cnRange": "2023/08/01–2023/08/22",
+      "enName": "So Long, Adele: Home Away From Home",
+      "enStart": "2024-01-16T17:00:00.000Z",
+      "enEnd": "2024-02-06T11:00:00.000Z"
+    },
+    "act28side": {
+      "id": "act28side",
+      "name": "Come Catastrophes or Wakes of Vultures",
+      "start": "2023-09-05",
+      "end": "2023-09-19",
+      "cnRange": "2023/09/05–2023/09/19",
+      "enName": "Come Catastrophes or Wakes of Vultures",
+      "enStart": "2024-03-19T17:00:00.000Z",
+      "enEnd": "2024-04-02T11:00:00.000Z"
+    },
+    "act28sre": {
+      "id": "act28sre",
+      "name": "[Rerun] Come Catastrophes or Wakes of Vultures Rerun",
+      "start": "2024-09-19",
+      "end": "2024-09-29",
+      "cnRange": "2024/09/19–2024/09/29",
+      "enName": "Come Catastrophes or Wakes of Vultures - Rerun",
+      "enStart": "2025-02-28T17:00:00.000Z",
+      "enEnd": "2025-03-10T11:00:00.000Z"
+    },
+    "act29side": {
+      "id": "act29side",
+      "name": "[Side Story – Celebration] Zwillingstürme im Herbst",
+      "start": "2023-11-01",
+      "end": "2023-11-22",
+      "cnRange": "2023/11/01–2023/11/22",
+      "enName": "Zwillingstürme im Herbst",
+      "enStart": "2024-04-30T17:00:00.000Z",
+      "enEnd": "2024-05-21T11:00:00.000Z"
+    },
+    "act29sre": {
+      "id": "act29sre",
+      "name": "[Rerun] Zwillingstürme im Herbst Rerun",
+      "start": "2024-11-25",
+      "end": "2024-12-05",
+      "cnRange": "2024/11/25–2024/12/05",
+      "enName": "Zwillingstürme im Herbst - Rerun",
+      "enStart": "2025-05-22T17:00:00.000Z",
+      "enEnd": "2025-06-01T11:00:00.000Z"
+    },
+    "act2break": {
+      "id": "act2break",
+      "name": "Vector Breakthrough #2: Trial from Misery",
+      "start": "2026-02-24",
+      "end": "2026-03-17",
+      "cnRange": "2026/02/24 – 2026/03/17",
+      "enName": "Vector Breakthrough #2: Trial from Misery",
+      "enStart": "2026-07-30T15:00:00.000Z",
+      "enEnd": "2026-08-20T11:00:00.000Z"
+    },
+    "act2enemyduel": {
+      "id": "act2enemyduel",
+      "name": "Duel Channel: Honeydew",
+      "start": "2025-08-28",
+      "end": "2025-09-14",
+      "cnRange": "2025/08/28–2025/09/14",
+      "enName": "Duel Channel: Honeydew",
+      "enStart": "2026-02-03T16:00:00.000Z",
+      "enEnd": "2026-02-17T11:00:00.000Z"
+    },
+    "act2mainss": {
+      "id": "act2mainss",
+      "name": "Dissociative Recombination",
+      "start": "2025-04-07",
+      "end": "2025-04-21",
+      "cnRange": "2025/04/07–2025/04/21",
+      "enName": "Dissociative Recombination",
+      "enStart": "2025-09-16T17:00:00.000Z",
+      "enEnd": "2025-09-30T11:00:00.000Z"
+    },
+    "act2multi": {
+      "id": "act2multi",
+      "name": "Icebreaker Games #2",
+      "start": "2025-10-21",
+      "end": "2025-11-11",
+      "cnRange": "2025/10/21–2025/11/11",
+      "enName": "Icebreaker Games #2",
+      "enStart": "2026-04-01T16:00:00.000Z",
+      "enEnd": "2026-04-22T11:00:00.000Z"
+    },
+    "act2vmulti": {
+      "id": "act2vmulti",
+      "name": "Rhodes Island Icebreaker Games",
+      "start": "2024-05-15",
+      "end": "2024-05-29",
+      "cnRange": "2024/05/15–2024/05/29",
+      "enName": "Rhodes Island Icebreaker Games",
+      "enStart": "2024-11-14T17:00:00.000Z",
+      "enEnd": "2024-11-28T11:00:00.000Z"
+    },
+    "act30side": {
+      "id": "act30side",
+      "name": "[Side Story] The Rides to Lake Silberneherze",
+      "start": "2023-12-05",
+      "end": "2023-12-19",
+      "cnRange": "2023/12/05–2023/12/19",
+      "enName": "The Rides to Lake Silberneherze",
+      "enStart": "2024-06-21T17:00:00.000Z",
+      "enEnd": "2024-07-05T11:00:00.000Z"
+    },
+    "act30sre": {
+      "id": "act30sre",
+      "name": "[Rerun] The Rides to Lake Silberneherze Rerun",
+      "start": "2024-12-19",
+      "end": "2024-12-29",
+      "cnRange": "2024/12/19–2024/12/29",
+      "enName": "The Rides to Lake Silberneherze - Rerun",
+      "enStart": "2025-06-20T17:00:00.000Z",
+      "enEnd": "2025-06-30T11:00:00.000Z"
+    },
+    "act31side": {
+      "id": "act31side",
+      "name": "[Side Story – Festival] Here A People Sows",
+      "start": "2024-02-01",
+      "end": "2024-02-22",
+      "cnRange": "2024/02/01–2024/02/22",
+      "enName": "Here A People Sows",
+      "enStart": "2024-07-31T12:00:00.000Z",
+      "enEnd": "2024-08-21T11:00:00.000Z"
+    },
+    "act31sre": {
+      "id": "act31sre",
+      "name": "[Rerun] Here A People Sows Rerun",
+      "start": "2025-02-24",
+      "end": "2025-03-06",
+      "cnRange": "2025/02/24–2025/03/06",
+      "enName": "Here A People Sows - Rerun",
+      "enStart": "2025-07-03T17:00:00.000Z",
+      "enEnd": "2025-07-13T11:00:00.000Z"
+    },
+    "act32side": {
+      "id": "act32side",
+      "name": "[Side Story – Crossover] Operation Lucent Arrowhead",
+      "start": "2024-03-07",
+      "end": "2024-03-21",
+      "cnRange": "2024/03/07–2024/03/21",
+      "enName": "Operation Lucent Arrowhead",
+      "enStart": "2024-09-05T17:00:00.000Z",
+      "enEnd": "2024-09-19T11:00:00.000Z"
+    },
+    "act33side": {
+      "id": "act33side",
+      "name": "[Intermezzo] Babel",
+      "start": "2024-04-11",
+      "end": "2024-05-03",
+      "cnRange": "2024/04/11–2024/05/03",
+      "enName": "Babel",
+      "enStart": "2024-10-10T17:00:00.000Z",
+      "enEnd": "2024-11-01T11:00:00.000Z"
+    },
+    "act33sre": {
+      "id": "act33sre",
+      "name": "[Rerun] Babel Rerun",
+      "start": "2025-04-21",
+      "end": "2025-05-01",
+      "cnRange": "2025/04/21–2025/05/01",
+      "enName": "Babel - Rerun",
+      "enStart": "2025-09-30T17:00:00.000Z",
+      "enEnd": "2025-10-10T11:00:00.000Z"
+    },
+    "act34side": {
+      "id": "act34side",
+      "name": "[Side Story] Path of Life",
+      "start": "2024-06-05",
+      "end": "2024-06-19",
+      "cnRange": "2024/06/05–2024/06/19",
+      "enName": "Path of Life",
+      "enStart": "2024-12-03T17:00:00.000Z",
+      "enEnd": "2024-12-17T11:00:00.000Z"
+    },
+    "act34sre": {
+      "id": "act34sre",
+      "name": "[Rerun] Path of Life Rerun",
+      "start": "2025-06-19",
+      "end": "2025-06-29",
+      "cnRange": "2025/06/19–2025/06/29",
+      "enName": "Path of Life - Rerun",
+      "enStart": "2025-11-27T15:00:00.000Z",
+      "enEnd": "2025-12-07T11:00:00.000Z"
+    },
+    "act35side": {
+      "id": "act35side",
+      "name": "[Side Story – Carnival] Adventure That Cannot Wait for the Sun",
+      "start": "2024-08-01",
+      "end": "2024-08-22",
+      "cnRange": "2024/08/01–2024/08/22",
+      "enName": "Adventure That Cannot Wait for the Sun",
+      "enStart": "2025-01-16T17:00:00.000Z",
+      "enEnd": "2025-02-06T11:00:00.000Z"
+    },
+    "act35sre": {
+      "id": "act35sre",
+      "name": "[Rerun] Adventure That Cannot Wait for the Sun Rerun",
+      "start": "2025-08-25",
+      "end": "2025-09-03",
+      "cnRange": "2025/08/25–2025/09/03",
+      "enName": "Adventure That Cannot Wait for the Sun - Rerun",
+      "enStart": "2026-01-06T11:00:00.000Z",
+      "enEnd": "2026-01-16T11:00:00.000Z"
+    },
+    "act36side": {
+      "id": "act36side",
+      "name": "[Side Story – Crossover] Delicious On Terra",
+      "start": "2024-09-02",
+      "end": "2024-09-16",
+      "cnRange": "2024/09/02–2024/09/16",
+      "enName": "Delicious On Terra",
+      "enStart": "2025-03-10T17:00:00.000Z",
+      "enEnd": "2025-03-24T11:00:00.000Z"
+    },
+    "act37side": {
+      "id": "act37side",
+      "name": "[Intermezzo] Ending a Grand Overture",
+      "start": "2024-10-09",
+      "end": "2024-10-23",
+      "cnRange": "2024/10/09–2024/10/23",
+      "enName": "Ending a Grand Overture",
+      "enStart": "2025-04-08T17:00:00.000Z",
+      "enEnd": "2025-04-22T11:00:00.000Z"
+    },
+    "act37sre": {
+      "id": "act37sre",
+      "name": "[Rerun] Ending a Grand Overture Rerun",
+      "start": "2025-09-19",
+      "end": "2025-09-29",
+      "cnRange": "2025/09/19–2025/09/29",
+      "enName": "Ending a Grand Overture - Rerun",
+      "enStart": "2026-02-24T11:00:00.000Z",
+      "enEnd": "2026-03-06T11:00:00.000Z"
+    },
+    "act38d1": {
+      "id": "act38d1",
+      "name": "Pinch-Out Experimental Operation",
+      "start": "2023-05-22",
+      "end": "2023-06-05",
+      "cnRange": "2023/05/22–2023/06/05",
+      "enName": "Pinch-Out Experimental Operation",
+      "enStart": "2023-12-05T17:00:00.000Z",
+      "enEnd": "2023-12-19T11:00:00.000Z"
+    },
+    "act38side": {
+      "id": "act38side",
+      "name": "[Side Story – Celebration] I Portatori dei Velluti",
+      "start": "2024-11-01",
+      "end": "2024-11-22",
+      "cnRange": "2024/11/01–2024/11/22",
+      "enName": "I Portatori dei Velluti",
+      "enStart": "2025-04-24T17:00:00.000Z",
+      "enEnd": "2025-05-15T11:00:00.000Z"
+    },
+    "act38sre": {
+      "id": "act38sre",
+      "name": "[Rerun] I Portatori dei Velluti Rerun",
+      "start": "2025-11-25",
+      "end": "2025-12-05",
+      "cnRange": "2025/11/25–2025/12/05",
+      "enName": "I Portatori dei Velluti - Rerun",
+      "enStart": "2026-05-07T11:00:00.000Z",
+      "enEnd": "2026-05-17T11:00:00.000Z"
+    },
+    "act39side": {
+      "id": "act39side",
+      "name": "[Side Story] Exodus from the Pale Sea",
+      "start": "2024-12-05",
+      "end": "2024-12-19",
+      "cnRange": "2024/12/05–2024/12/19",
+      "enName": "Exodus from the Pale Sea",
+      "enStart": "2025-06-05T17:00:00.000Z",
+      "enEnd": "2025-06-19T11:00:00.000Z"
+    },
+    "act39sre": {
+      "id": "act39sre",
+      "name": "[Rerun] Exodus from the Pale Sea Rerun",
+      "start": "2025-12-19",
+      "end": "2025-12-29",
+      "cnRange": "2025/12/19–2025/12/29",
+      "enName": "Exodus from the Pale Sea - Rerun",
+      "enStart": "2026-06-05T11:00:00.000Z",
+      "enEnd": "2026-06-15T11:00:00.000Z"
+    },
+    "act3d0": {
+      "id": "act3d0",
+      "name": "[Side Story] Heart of Surging Flame",
+      "start": "2019-08-27",
+      "end": "2019-09-10",
+      "cnRange": "2019/08/27–2019/09/10",
+      "enName": "Heart of Surging Flame",
+      "enStart": "2020-04-29T21:00:00.000Z",
+      "enEnd": "2020-05-13T11:00:00.000Z"
+    },
+    "act3enemyduel": {
+      "id": "act3enemyduel",
+      "name": "Duel Channel: Ivy Vine",
+      "start": "2026-04-25",
+      "end": "2026-05-09",
+      "cnRange": "2026/04/25–2026/05/09",
+      "enName": "Duel Channel: Ivy Vine",
+      "enStart": "2026-09-23T16:00:00.000Z",
+      "enEnd": "2026-10-07T11:00:00.000Z"
+    },
+    "act3mainss": {
+      "id": "act3mainss",
+      "name": "Abnormal Spectrum",
+      "start": "2025-10-09",
+      "end": "2025-10-23",
+      "cnRange": "2025/10/09–2025/10/23",
+      "enName": "Abnormal Spectrum",
+      "enStart": "2026-03-19T15:00:00.000Z",
+      "enEnd": "2026-04-02T11:00:00.000Z"
+    },
+    "act40side": {
+      "id": "act40side",
+      "name": "[Side Story – Festival] Such is the Joy of Our Reunion",
+      "start": "2025-01-22",
+      "end": "2025-02-12",
+      "cnRange": "2025/01/22–2025/02/12",
+      "enName": "Such is the Joy of Our Reunion",
+      "enStart": "2025-07-17T17:00:00.000Z",
+      "enEnd": "2025-08-07T11:00:00.000Z"
+    },
+    "act40sre": {
+      "id": "act40sre",
+      "name": "[Rerun] Such is the Joy of Our Reunion Rerun",
+      "start": "2026-01-27",
+      "end": "2026-02-06",
+      "cnRange": "2026/01/27–2026/02/06",
+      "enName": "Such is the Joy of Our Reunion - Rerun",
+      "enStart": "2026-07-06T15:00:00.000Z",
+      "enEnd": "2026-07-16T11:00:00.000Z"
+    },
+    "act41side": {
+      "id": "act41side",
+      "name": "[Side Story] When Elegies Are Ashes",
+      "start": "2025-03-07",
+      "end": "2025-03-21",
+      "cnRange": "2025/03/07–2025/03/21",
+      "enName": "When Elegies Are Ashes",
+      "enStart": "2025-08-28T17:00:00.000Z",
+      "enEnd": "2025-09-11T11:00:00.000Z"
+    },
+    "act41sre": {
+      "id": "act41sre",
+      "name": "[Rerun] When Elegies Are Ashes Rerun",
+      "start": "2026-03-27",
+      "end": "2026-04-06",
+      "cnRange": "2026/03/27–2026/04/06",
+      "enName": "When Elegies Are Ashes - Rerun",
+      "enStart": "2026-08-27T11:00:00.000Z",
+      "enEnd": "2026-09-06T11:00:00.000Z"
+    },
+    "act42d0": {
+      "id": "act42d0",
+      "name": "Design of Strife",
+      "start": "2023-09-19",
+      "end": "2023-10-03",
+      "cnRange": "2023/09/19–2023/10/03",
+      "enName": "Design of Strife",
+      "enStart": "2024-04-02T17:00:00.000Z",
+      "enEnd": "2024-04-16T11:00:00.000Z"
+    },
+    "act42side": {
+      "id": "act42side",
+      "name": "[Side Story – Celebration] The Masses' Travels",
+      "start": "2025-05-01",
+      "end": "2025-05-22",
+      "cnRange": "2025/05/01–2025/05/22",
+      "enName": "The Masses' Travels",
+      "enStart": "2025-10-14T15:00:00.000Z",
+      "enEnd": "2025-11-04T11:00:00.000Z"
+    },
+    "act42sre": {
+      "id": "act42sre",
+      "name": "[Rerun] The Masses' Travels Rerun",
+      "start": "2026-05-22",
+      "end": "2026-06-01",
+      "cnRange": "2026/05/22–2026/06/01",
+      "enName": "The Masses' Travels - Rerun",
+      "enStart": "2026-11-05T15:00:00.000Z",
+      "enEnd": "2026-11-15T11:00:00.000Z"
+    },
+    "act43side": {
+      "id": "act43side",
+      "name": "[Side Story] Act or Die",
+      "start": "2025-06-05",
+      "end": "2025-06-19",
+      "cnRange": "2025/06/05–2025/06/19",
+      "enName": "Act or Die",
+      "enStart": "2025-11-13T15:00:00.000Z",
+      "enEnd": "2025-11-27T11:00:00.000Z"
+    },
+    "act44side": {
+      "id": "act44side",
+      "name": "[Side Story – Carnival] Ato",
+      "start": "2025-08-02",
+      "end": "2025-08-23",
+      "cnRange": "2025/08/02–2025/08/23",
+      "enName": "Ato",
+      "enStart": "2026-01-16T15:00:00.000Z",
+      "enEnd": "2026-02-06T11:00:00.000Z"
+    },
+    "act45side": {
+      "id": "act45side",
+      "name": "[Side Story – Crossover] Somniloquium Serenum",
+      "start": "2025-09-04",
+      "end": "2025-09-18",
+      "cnRange": "2025/09/04–2025/09/18",
+      "enName": "Somniloquium Serenum",
+      "enStart": "2026-02-10T15:00:00.000Z",
+      "enEnd": "2026-02-24T11:00:00.000Z"
+    },
+    "act46side": {
+      "id": "act46side",
+      "name": "[Side Story – Celebration] Retracing Our Steps",
+      "start": "2025-11-01",
+      "end": "2025-11-22",
+      "cnRange": "2025/11/01–2025/11/22",
+      "enName": "Retracing Our Steps",
+      "enStart": "2026-04-14T15:00:00.000Z",
+      "enEnd": "2026-05-05T11:00:00.000Z"
+    },
+    "act47side": {
+      "id": "act47side",
+      "name": "[Side Story] Unrealized Realities",
+      "start": "2025-12-05",
+      "end": "2025-12-19",
+      "cnRange": "2025/12/05–2025/12/19",
+      "enName": "Unrealized Realities",
+      "enStart": "2026-05-21T15:00:00.000Z",
+      "enEnd": "2026-06-04T11:00:00.000Z"
+    },
+    "act48side": {
+      "id": "act48side",
+      "name": "[Side Story] Medjehtiqedti Bound",
+      "start": "2026-01-09",
+      "end": "2026-01-23",
+      "cnRange": "2026/01/09–2026/01/23",
+      "enName": "Medjehtiqedti Bound",
+      "enStart": "2026-06-22T15:00:00.000Z",
+      "enEnd": "2026-07-06T11:00:00.000Z"
+    },
+    "act49side": {
+      "id": "act49side",
+      "name": "[Side Story ‐ Festival] First of A Thousand Autumns",
+      "start": "2026-02-10",
+      "end": "2026-03-03",
+      "cnRange": "2026/02/10 – 2026/03/03",
+      "enName": "First of A Thousand Autumns",
+      "enStart": "2026-07-16T15:00:00.000Z",
+      "enEnd": "2026-08-06T11:00:00.000Z"
+    },
+    "act4d0": {
+      "id": "act4d0",
+      "name": "[Story Collection] Operational Intelligence",
+      "start": "2019-10-15",
+      "end": "2019-10-22",
+      "cnRange": "2019/10/15–2019/10/22",
+      "enName": "Operational Intelligence",
+      "enStart": "2020-03-25T23:00:00.000Z",
+      "enEnd": "2020-04-08T11:00:00.000Z"
+    },
+    "act4mainss": {
+      "id": "act4mainss",
+      "name": "[Celebration] Critical Phase Transition",
+      "start": "2026-05-01",
+      "end": "2026-05-15",
+      "cnRange": "2026/05/01–2026/05/15",
+      "enName": "Critical Phase Transition",
+      "enStart": "2026-10-14T15:00:00.000Z",
+      "enEnd": "2026-10-28T11:00:00.000Z"
+    },
+    "act50side": {
+      "id": "act50side",
+      "name": "[Side Story – Crossover] Thunder in the Azure Dream",
+      "start": "2026-06-01",
+      "end": "2026-06-15",
+      "cnRange": "2026/06/01–2026/06/15",
+      "enName": "Thunder in the Azure Dream",
+      "enStart": "2026-11-16T15:00:00.000Z",
+      "enEnd": "2026-11-30T11:00:00.000Z"
+    },
+    "act51side": {
+      "id": "act51side",
+      "name": "[Side Story] People, A People",
+      "start": "2026-04-07",
+      "end": "2026-04-21",
+      "cnRange": "2026/04/07–2026/04/21",
+      "enName": "People, A People",
+      "enStart": "2026-09-16T15:00:00.000Z",
+      "enEnd": "2026-09-30T11:00:00.000Z"
+    },
+    "act5d0": {
+      "id": "act5d0",
+      "name": "[Side Story] Code of Brawl",
+      "start": "2019-11-19",
+      "end": "2019-12-03",
+      "cnRange": "2019/11/19–2019/12/03",
+      "enName": "Code of Brawl",
+      "enStart": "2020-05-27T18:00:00.000Z",
+      "enEnd": "2020-06-10T11:00:00.000Z"
+    },
+    "act5d1": {
+      "id": "act5d1",
+      "name": "Contingency Contract",
+      "start": "2019-11-19",
+      "end": "2019-12-03",
+      "cnRange": "2019/11/19–2019/12/03",
+      "enName": "Contingency Contract",
+      "enStart": "2020-06-12T23:00:00.000Z",
+      "enEnd": "2020-06-26T11:00:00.000Z"
+    },
+    "act5sre": {
+      "id": "act5sre",
+      "name": "[Rerun] Twilight of Wolumonde Rerun",
+      "start": "2021-06-27",
+      "end": "2021-07-07",
+      "cnRange": "2021/06/27–2021/07/07",
+      "enName": "Twilight of Wolumonde - Rerun",
+      "enStart": "2021-12-17T17:00:00.000Z",
+      "enEnd": "2021-12-27T11:00:00.000Z"
+    },
+    "act7d5": {
+      "id": "act7d5",
+      "name": "[Story Collection] Stories of Afternoon",
+      "start": "2020-02-25",
+      "end": "2020-03-10",
+      "cnRange": "2020/02/25–2020/03/10",
+      "enName": "Stories of Afternoon",
+      "enStart": "2020-08-26T14:30:00.000Z",
+      "enEnd": "2020-09-09T11:00:00.000Z"
+    },
+    "act7mini": {
+      "id": "act7mini",
+      "name": "[Story Collection] Preluding Lights",
+      "start": "2021-06-01",
+      "end": "2021-06-08",
+      "cnRange": "2021/06/01–2021/06/08",
+      "enName": "Preluding Lights",
+      "enStart": "2021-12-09T17:00:00.000Z",
+      "enEnd": "2021-12-16T11:00:00.000Z"
+    },
+    "act8mini": {
+      "id": "act8mini",
+      "name": "[Story Collection] Vigilo",
+      "start": "2021-07-13",
+      "end": "2021-07-20",
+      "cnRange": "2021/07/13–2021/07/20",
+      "enName": "Vigilo",
+      "enStart": "2022-02-17T17:00:00.000Z",
+      "enEnd": "2022-02-24T11:00:00.000Z"
+    },
+    "act8switch": {
+      "id": "act8switch",
+      "name": "[Crossover] Languid Sentiment",
+      "start": "2026-01-16",
+      "end": "2026-02-06",
+      "cnRange": "2026/01/16–2026/02/06",
+      "enName": "Languid Sentiment",
+      "enStart": "2026-07-06T15:00:00.000Z",
+      "enEnd": "2026-07-27T11:00:00.000Z"
+    },
+    "act9d0": {
+      "id": "act9d0",
+      "name": "[Intermezzo] Darknights Memoir",
+      "start": "2020-04-21",
+      "end": "2020-05-15",
+      "cnRange": "2020/04/21–2020/05/15",
+      "enName": "Darknights Memoir",
+      "enStart": "2020-12-10T17:00:00.000Z",
+      "enEnd": "2020-12-31T11:00:00.000Z"
+    },
+    "act9mini": {
+      "id": "act9mini",
+      "name": "[Story Collection] Pinus Sylvestris",
+      "start": "2021-10-15",
+      "end": "2021-10-22",
+      "cnRange": "2021/10/15–2021/10/22",
+      "enName": "Pinus Sylvestris",
+      "enStart": "2022-04-14T17:00:00.000Z",
+      "enEnd": "2022-04-21T11:00:00.000Z"
+    }
+  },
+  "unmatched": []
+}

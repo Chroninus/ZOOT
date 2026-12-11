@@ -1,0 +1,252 @@
+/* Standalone window for the docked now-playing panel. */
+
+html.ms-np-window,
+html.ms-np-window body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #05080c;
+}
+
+html.ms-np-window body {
+  box-sizing: border-box;
+  padding-top: 32px;
+  color: var(--ms-text);
+  font-family: "Sans-Regular", "SourceHanSansCN-Regular", "Microsoft YaHei", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ms-np-win-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 32px;
+  padding-left: 14px;
+  color: #d7d7d7;
+  background: #09090b;
+  cursor: move;
+}
+
+.ms-np-win-title {
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  color: #e4e4e4;
+  pointer-events: none;
+}
+
+.ms-np-win-actions {
+  display: flex;
+  align-self: stretch;
+}
+
+.ms-np-win-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: #b8b8b8;
+  background: transparent;
+  border: 0;
+  outline: none;
+  cursor: default;
+}
+
+.ms-np-win-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.ms-np-win-btn:hover {
+  color: #f6f6f6;
+  background: rgba(235, 235, 235, 0.12);
+}
+
+.ms-np-win-btn.is-active {
+  color: var(--ms-accent);
+  background: rgba(235, 235, 235, 0.12);
+}
+
+.ms-np-win-close:hover {
+  color: #ffffff;
+  background: #c42b1c;
+}
+
+/* Turn the shared dock styles into a full-window panel: no fixed offset and
+   no show/hide animation, because the window itself is the dock. */
+html.ms-np-window .ms-nowplaying {
+  position: absolute;
+  top: 32px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+  border-right: 0;
+  box-shadow: none;
+  transition: none;
+}
+
+html.ms-np-window .ms-np-head {
+  padding-top: 18px;
+}
+
+/* Embedded in the unified shell: the shared top bar already provides the
+   window chrome, so the panel starts at the very top of its iframe. */
+html.ms-np-embedded body {
+  padding-top: 0;
+}
+
+html.ms-np-embedded .ms-np-win-bar {
+  display: none;
+}
+
+html.ms-np-embedded .ms-nowplaying {
+  top: 0;
+}
+
+/* Mini mode: keep the top Now Playing section (artwork, title, progress,
+   transport and volume) visible, but drop the lyrics/track-list pane so the
+   unified window can shrink to a compact control panel. */
+html.ms-np-mini .ms-nowplaying {
+  background: #09090b;
+}
+
+html.ms-np-mini .ms-np-tabs,
+html.ms-np-mini .ms-np-dl {
+  display: none;
+}
+
+html.ms-np-mini .ms-np-head {
+  gap: 10px;
+  padding: 10px 12px 8px;
+}
+
+html.ms-np-mini .ms-np-cover {
+  width: 48px;
+  height: 48px;
+}
+
+html.ms-np-mini .ms-np-kicker {
+  font-size: 7px;
+  letter-spacing: 1.4px;
+}
+
+html.ms-np-mini .ms-np-title {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+html.ms-np-mini .ms-np-title-suffix {
+  font-size: 10px;
+}
+
+html.ms-np-mini .ms-np-artist {
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+html.ms-np-mini .ms-np-progress {
+  padding: 8px 12px 0;
+}
+
+html.ms-np-mini .ms-np-controls {
+  padding: 3px 10px 4px;
+  gap: 3px;
+}
+
+html.ms-np-mini .ms-np-btn {
+  width: 30px;
+  height: 30px;
+}
+
+html.ms-np-mini .ms-np-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+html.ms-np-mini .ms-np-toggle {
+  width: 34px;
+  height: 34px;
+}
+
+html.ms-np-mini .ms-np-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.ms-np-mini .ms-np-volume {
+  padding: 0 12px 8px;
+  gap: 6px;
+}
+
+html.ms-np-mini .ms-np-mute {
+  width: 24px;
+  height: 24px;
+}
+
+html.ms-np-mini .ms-np-mute svg {
+  width: 13px;
+  height: 13px;
+}
+
+html.ms-np-mini .ms-np-vtext {
+  width: 32px;
+}
+
+/* Subtle entry motion for the embedded dock. Transform/opacity only, so the
+   panel geometry and album artwork are never shifted or reflowed. */
+@keyframes ms-np-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html.ms-np-embedded .ms-np-head {
+  animation: ms-np-enter 0.32s cubic-bezier(0.22, 0.75, 0.25, 1) backwards;
+}
+
+html.ms-np-embedded .ms-np-progress {
+  animation: ms-np-enter 0.32s cubic-bezier(0.22, 0.75, 0.25, 1) 0.06s backwards;
+}
+
+html.ms-np-embedded .ms-np-controls {
+  animation: ms-np-enter 0.32s cubic-bezier(0.22, 0.75, 0.25, 1) 0.12s backwards;
+}
+
+html.ms-np-embedded .ms-np-volume {
+  animation: ms-np-enter 0.32s cubic-bezier(0.22, 0.75, 0.25, 1) 0.18s backwards;
+}
+
+html.ms-np-embedded .ms-np-tabs {
+  animation: ms-np-enter 0.32s cubic-bezier(0.22, 0.75, 0.25, 1) 0.24s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ms-np-embedded *,
+  html.ms-np-embedded *::before,
+  html.ms-np-embedded *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

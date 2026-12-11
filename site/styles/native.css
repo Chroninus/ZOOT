@@ -1,0 +1,126 @@
+/* Borderless desktop chrome. Scoped to html.ms-native (pywebview only). */
+
+html.ms-native,
+html.ms-native body {
+  height: 100%;
+}
+
+/* Reserve a real title bar strip and let the site fill the rest of the
+   window. The layout is percentage-height, so it follows automatically. */
+html.ms-native body {
+  box-sizing: border-box;
+  padding-top: 32px;
+}
+
+/* The upstream layout pins the document to 1024px. That is wider than our
+   minimum window, so a narrow or DPI-scaled window would clip the nav, album
+   header and lyric column at the right edge. Let the native window shrink the
+   layout instead; the rem-based sizing already follows the viewport height. */
+html.ms-native body {
+  min-width: 0 !important;
+}
+
+html.ms-native .ms-native-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 32px;
+  padding-left: 12px;
+  color: #d7d7d7;
+  background: rgb(9, 9, 11);
+  border-bottom: 0;
+  box-shadow: none;
+  font-family: "Sans-Regular", "SourceHanSansCN-Regular", "Microsoft YaHei", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html.ms-native .ms-native-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: none;
+}
+
+html.ms-native .ms-native-title {
+  color: #e4e4e4;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+}
+
+html.ms-native .ms-native-badge {
+  color: rgba(235, 235, 235, 0.55);
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+}
+
+html.ms-native .ms-native-controls {
+  display: flex;
+  align-self: stretch;
+  margin-left: auto;
+}
+
+html.ms-native .ms-native-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: #b8b8b8;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  cursor: default;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html.ms-native .ms-native-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+html.ms-native .ms-native-btn:hover {
+  color: #f6f6f6;
+  background: rgba(235, 235, 235, 0.12);
+}
+
+html.ms-native .ms-native-btn:active {
+  background: rgba(235, 235, 235, 0.2);
+}
+
+html.ms-native .ms-native-btn:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(235, 235, 235, 0.55);
+}
+
+html.ms-native .ms-native-pin.is-active {
+  color: var(--ms-accent, #dedede);
+  background: rgba(235, 235, 235, 0.12);
+}
+
+html.ms-native .ms-native-close:hover {
+  color: #ffffff;
+  background: #c42b1c;
+}
+
+html.ms-native .ms-native-close:active {
+  background: #a3261a;
+}

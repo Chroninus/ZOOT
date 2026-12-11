@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+requests
+UnityPy>=1.20
+Pillow>=10
+lz4>=4
+mutagen
+pywebview>=6.2
+yt-dlp>=2025.1.1
+cutlet
+fugashi
+unidic-lite

@@ -1,0 +1,16 @@
+"""Console-free entry point: ``pythonw.exe MonsterSiren.pyw`` (auto-uses local .venv)."""
+
+import site
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+VENV_SITE = ROOT / ".venv" / "Lib" / "site-packages"
+if not getattr(sys, "frozen", False) and VENV_SITE.is_dir():
+    site.addsitedir(str(VENV_SITE))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import native
+
+native.main()

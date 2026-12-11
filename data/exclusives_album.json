@@ -1,0 +1,611 @@
+{
+ "note": "NetEase metadata and cover art for tracks released on Monster Siren Records' streaming catalog but not on monster-siren.hypergryph.com.",
+ "source": "https://music.163.com/#/artist/album?id=32540734",
+ "artist": {
+  "id": 32540734,
+  "name": "Monster Siren Records",
+  "neaName": "塞壬唱片-MSR",
+  "avatar": "/media/exclusives/artist.jpg",
+  "url": "https://music.163.com/#/artist?id=32540734"
+ },
+ "albums": [
+  {
+   "cid": "nea-405374207",
+   "neaAlbumId": 405374207,
+   "rawName": "Когда душе твоей больно",
+   "name": "Когда душе твоей больно",
+   "cover": "/media/exclusives/405374207.jpg",
+   "artists": [
+    "Ploho",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "Ploho",
+    "Monster Siren Records"
+   ],
+   "publishTime": 1792771200000,
+   "url": "https://music.163.com/#/album?id=405374207",
+   "tracks": [
+    {
+     "id": "nea-405374207-3452398984",
+     "neaSongId": 3452398984,
+     "cid": "nea-3452398984",
+     "name": "Когда душе твоей больно",
+     "displayName": "When Your Soul Hurts [Когда душе твоей больно]",
+     "albumCid": "nea-405374207",
+     "neaAlbumId": 405374207,
+     "album": "Когда душе твоей больно",
+     "artists": [
+      "Ploho",
+      "塞壬唱片-MSR"
+     ],
+     "displayArtists": [
+      "Ploho",
+      "Monster Siren Records"
+     ],
+     "duration": 254793,
+     "cover": "/media/exclusives/405374207.jpg",
+     "streamingOnly": true,
+     "url": "https://music.163.com/#/song?id=3452398984",
+     "stream": {
+      "provider": "YouTube",
+      "id": "VpVXFUzXQZY",
+      "url": "https://www.youtube.com/watch?v=VpVXFUzXQZY",
+      "embed": "https://www.youtube.com/embed/VpVXFUzXQZY?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+     },
+     "links": {
+      "netease": "https://music.163.com/#/song?id=3452398984",
+      "deezer": "https://www.deezer.com/track/4366001471",
+      "youtube": "https://www.youtube.com/watch?v=VpVXFUzXQZY"
+     }
+    }
+   ],
+   "displayName": "When Your Soul Hurts [Когда душе твоей больно]"
+  },
+  {
+   "cid": "nea-372489965",
+   "neaAlbumId": 372489965,
+   "rawName": "With You Around (手游《明日方舟》印象曲)",
+   "name": "With You Around",
+   "cover": "/media/exclusives/372489965.jpg",
+   "artists": [
+    "BANKS",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "BANKS",
+    "Monster Siren Records"
+   ],
+   "publishTime": 1777046400000,
+   "url": "https://music.163.com/#/album?id=372489965",
+   "tracks": [
+    {
+     "id": "nea-372489965-3373534451",
+     "neaSongId": 3373534451,
+     "cid": "nea-3373534451",
+     "name": "With You Around (手游《明日方舟》印象曲)",
+     "displayName": "With You Around",
+     "albumCid": "nea-372489965",
+     "neaAlbumId": 372489965,
+     "album": "With You Around",
+     "artists": [
+      "BANKS",
+      "塞壬唱片-MSR"
+     ],
+     "displayArtists": [
+      "BANKS",
+      "Monster Siren Records"
+     ],
+     "duration": 233218,
+     "cover": "/media/exclusives/372489965.jpg",
+     "streamingOnly": true,
+     "url": "https://music.163.com/#/song?id=3373534451",
+     "stream": {
+      "provider": "YouTube",
+      "id": "fL2otRCPCLQ",
+      "url": "https://www.youtube.com/watch?v=fL2otRCPCLQ",
+      "embed": "https://www.youtube.com/embed/fL2otRCPCLQ?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+     },
+     "links": {
+      "netease": "https://music.163.com/#/song?id=3373534451",
+      "deezer": "https://www.deezer.com/track/3963665861",
+      "youtube": "https://www.youtube.com/watch?v=fL2otRCPCLQ"
+     }
+    }
+   ],
+   "displayName": "With You Around"
+  },
+  {
+   "cid": "nea-287883202",
+   "neaAlbumId": 287883202,
+   "rawName": "When We Were the Most Beautiful",
+   "name": "When We Were the Most Beautiful",
+   "cover": "/media/exclusives/287883202.jpg",
+   "artists": [
+    "ヒグチアイ",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "Ai Higuchi",
+    "Monster Siren Records"
+   ],
+   "publishTime": 1761321600000,
+   "url": "https://music.163.com/#/album?id=287883202",
+   "tracks": [
+    {
+     "id": "nea-287883202-2753957634",
+     "neaSongId": 2753957634,
+     "cid": "nea-2753957634",
+     "name": "When We Were the Most Beautiful",
+     "displayName": "When We Were the Most Beautiful",
+     "albumCid": "nea-287883202",
+     "neaAlbumId": 287883202,
+     "album": "When We Were the Most Beautiful",
+     "artists": [
+      "ヒグチアイ",
+      "塞壬唱片-MSR"
+     ],
+     "displayArtists": [
+      "Ai Higuchi",
+      "Monster Siren Records"
+     ],
+     "duration": 342562,
+     "cover": "/media/exclusives/287883202.jpg",
+     "streamingOnly": true,
+     "url": "https://music.163.com/#/song?id=2753957634",
+     "stream": {
+      "provider": "YouTube",
+      "id": "jFG959VoT5g",
+      "url": "https://www.youtube.com/watch?v=jFG959VoT5g",
+      "embed": "https://www.youtube.com/embed/jFG959VoT5g?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+     },
+     "links": {
+      "netease": "https://music.163.com/#/song?id=2753957634",
+      "deezer": "https://www.deezer.com/track/3594522782",
+      "youtube": null
+     }
+    }
+   ],
+   "displayName": "When We Were the Most Beautiful"
+  },
+  {
+   "cid": "nea-193147057",
+   "neaAlbumId": 193147057,
+   "rawName": "Grown-up's Paradise",
+   "name": "Grown-up's Paradise",
+   "cover": "/media/exclusives/193147057.jpg",
+   "artists": [
+    "Mili",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "Mili",
+    "Monster Siren Records"
+   ],
+   "publishTime": 1714320000000,
+   "url": "https://music.163.com/#/album?id=193147057",
+   "tracks": [
+    {
+     "id": "nea-193147057-2148397627",
+     "neaSongId": 2148397627,
+     "cid": "nea-2148397627",
+     "name": "Grown-up's Paradise",
+     "displayName": "Grown-up's Paradise",
+     "albumCid": "nea-193147057",
+     "neaAlbumId": 193147057,
+     "album": "Grown-up's Paradise",
+     "artists": [
+      "Mili",
+      "塞壬唱片-MSR"
+     ],
+     "displayArtists": [
+      "Mili",
+      "Monster Siren Records"
+     ],
+     "duration": 241680,
+     "cover": "/media/exclusives/193147057.jpg",
+     "streamingOnly": true,
+     "url": "https://music.163.com/#/song?id=2148397627",
+     "stream": {
+      "provider": "YouTube",
+      "id": "N1-DC0Pwcqw",
+      "url": "https://www.youtube.com/watch?v=N1-DC0Pwcqw",
+      "embed": "https://www.youtube.com/embed/N1-DC0Pwcqw?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+     },
+     "links": {
+      "netease": "https://music.163.com/#/song?id=2148397627",
+      "deezer": "https://www.deezer.com/track/2761085781",
+      "youtube": "https://www.youtube.com/watch?v=N1-DC0Pwcqw"
+     }
+    }
+   ],
+   "displayName": "Grown-up's Paradise"
+  },
+  {
+   "cid": "nea-153340389",
+   "neaAlbumId": 153340389,
+   "rawName": "Running In The Dark【手游《明日方舟》印象曲】",
+   "name": "Running In The Dark",
+   "cover": "/media/exclusives/153340389.jpg",
+   "artists": [
+    "MONKEY MAJIK",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "MONKEY MAJIK",
+    "Monster Siren Records"
+   ],
+   "publishTime": 1666540800000,
+   "url": "https://music.163.com/#/album?id=153340389",
+   "tracks": [
+    {
+     "id": "nea-153340389-1990154664",
+     "neaSongId": 1990154664,
+     "cid": "nea-1990154664",
+     "name": "Running In The Dark",
+     "displayName": "Running In The Dark",
+     "albumCid": "nea-153340389",
+     "neaAlbumId": 153340389,
+     "album": "Running In The Dark",
+     "artists": [
+      "MONKEY MAJIK",
+      "塞壬唱片-MSR"
+     ],
+     "displayArtists": [
+      "MONKEY MAJIK",
+      "Monster Siren Records"
+     ],
+     "duration": 220533,
+     "cover": "/media/exclusives/153340389.jpg",
+     "streamingOnly": true,
+     "url": "https://music.163.com/#/song?id=1990154664",
+     "stream": {
+      "provider": "YouTube",
+      "id": "OEePhdVLEh8",
+      "url": "https://www.youtube.com/watch?v=OEePhdVLEh8",
+      "embed": "https://www.youtube.com/embed/OEePhdVLEh8?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+     },
+     "links": {
+      "netease": "https://music.163.com/#/song?id=1990154664",
+      "deezer": null,
+      "youtube": null
+     }
+    }
+   ],
+   "displayName": "Running In The Dark"
+  },
+  {
+   "cid": "nea-135110867",
+   "neaAlbumId": 135110867,
+   "rawName": "Proof of being alive",
+   "name": "Proof of being alive",
+   "cover": "/media/exclusives/135110867.jpg",
+   "artists": [
+    "倉木麻衣",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "Mai Kuraki",
+    "Monster Siren Records"
+   ],
+   "publishTime": 1635091200000,
+   "url": "https://music.163.com/#/album?id=135110867",
+   "tracks": [
+    {
+     "id": "nea-135110867-1888874634",
+     "neaSongId": 1888874634,
+     "cid": "nea-1888874634",
+     "name": "Proof of being alive",
+     "displayName": "Proof of being alive",
+     "albumCid": "nea-135110867",
+     "neaAlbumId": 135110867,
+     "album": "Proof of being alive",
+     "artists": [
+      "倉木麻衣",
+      "塞壬唱片-MSR"
+     ],
+     "displayArtists": [
+      "Mai Kuraki",
+      "Monster Siren Records"
+     ],
+     "duration": 296500,
+     "cover": "/media/exclusives/135110867.jpg",
+     "streamingOnly": true,
+     "url": "https://music.163.com/#/song?id=1888874634",
+     "stream": {
+      "provider": "YouTube",
+      "id": "L2rlJu6t788",
+      "url": "https://www.youtube.com/watch?v=L2rlJu6t788",
+      "embed": "https://www.youtube.com/embed/L2rlJu6t788?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+     },
+     "links": {
+      "netease": "https://music.163.com/#/song?id=1888874634",
+      "deezer": null,
+      "youtube": "https://www.youtube.com/watch?v=L2rlJu6t788"
+     }
+    }
+   ],
+   "displayName": "Proof of being alive"
+  },
+  {
+   "cid": "nea-126550370",
+   "neaAlbumId": 126550370,
+   "rawName": "INFECTED",
+   "name": "INFECTED",
+   "cover": "/media/exclusives/126550370.jpg",
+   "artists": [
+    "STARSET"
+   ],
+   "displayArtists": [
+    "STARSET"
+   ],
+   "publishTime": 1619366400000,
+   "url": "https://music.163.com/#/album?id=126550370",
+   "tracks": [
+    {
+     "id": "nea-126550370-1840309229",
+     "neaSongId": 1840309229,
+     "cid": "nea-1840309229",
+     "name": "INFECTED",
+     "displayName": "INFECTED",
+     "albumCid": "nea-126550370",
+     "neaAlbumId": 126550370,
+     "album": "INFECTED",
+     "artists": [
+      "STARSET"
+     ],
+     "displayArtists": [
+      "STARSET"
+     ],
+     "duration": 189746,
+     "cover": "/media/exclusives/126550370.jpg",
+     "streamingOnly": true,
+     "url": "https://music.163.com/#/song?id=1840309229",
+     "stream": {
+      "provider": "YouTube",
+      "id": "pggN6f4h4So",
+      "url": "https://www.youtube.com/watch?v=pggN6f4h4So",
+      "embed": "https://www.youtube.com/embed/pggN6f4h4So?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+     },
+     "links": {
+      "netease": "https://music.163.com/#/song?id=1840309229",
+      "deezer": "https://www.deezer.com/track/1474495032",
+      "youtube": null
+     }
+    }
+   ],
+   "displayName": "INFECTED"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "nea-405374207-3452398984",
+   "neaSongId": 3452398984,
+   "cid": "nea-3452398984",
+   "name": "Когда душе твоей больно",
+   "displayName": "When Your Soul Hurts [Когда душе твоей больно]",
+   "albumCid": "nea-405374207",
+   "neaAlbumId": 405374207,
+   "album": "Когда душе твоей больно",
+   "artists": [
+    "Ploho",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "Ploho",
+    "Monster Siren Records"
+   ],
+   "duration": 254793,
+   "cover": "/media/exclusives/405374207.jpg",
+   "streamingOnly": true,
+   "url": "https://music.163.com/#/song?id=3452398984",
+   "stream": {
+    "provider": "YouTube",
+    "id": "VpVXFUzXQZY",
+    "url": "https://www.youtube.com/watch?v=VpVXFUzXQZY",
+    "embed": "https://www.youtube.com/embed/VpVXFUzXQZY?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/song?id=3452398984",
+    "deezer": "https://www.deezer.com/track/4366001471",
+    "youtube": "https://www.youtube.com/watch?v=VpVXFUzXQZY"
+   }
+  },
+  {
+   "id": "nea-372489965-3373534451",
+   "neaSongId": 3373534451,
+   "cid": "nea-3373534451",
+   "name": "With You Around (手游《明日方舟》印象曲)",
+   "displayName": "With You Around",
+   "albumCid": "nea-372489965",
+   "neaAlbumId": 372489965,
+   "album": "With You Around",
+   "artists": [
+    "BANKS",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "BANKS",
+    "Monster Siren Records"
+   ],
+   "duration": 233218,
+   "cover": "/media/exclusives/372489965.jpg",
+   "streamingOnly": true,
+   "url": "https://music.163.com/#/song?id=3373534451",
+   "stream": {
+    "provider": "YouTube",
+    "id": "fL2otRCPCLQ",
+    "url": "https://www.youtube.com/watch?v=fL2otRCPCLQ",
+    "embed": "https://www.youtube.com/embed/fL2otRCPCLQ?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/song?id=3373534451",
+    "deezer": "https://www.deezer.com/track/3963665861",
+    "youtube": "https://www.youtube.com/watch?v=fL2otRCPCLQ"
+   }
+  },
+  {
+   "id": "nea-287883202-2753957634",
+   "neaSongId": 2753957634,
+   "cid": "nea-2753957634",
+   "name": "When We Were the Most Beautiful",
+   "displayName": "When We Were the Most Beautiful",
+   "albumCid": "nea-287883202",
+   "neaAlbumId": 287883202,
+   "album": "When We Were the Most Beautiful",
+   "artists": [
+    "ヒグチアイ",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "Ai Higuchi",
+    "Monster Siren Records"
+   ],
+   "duration": 342562,
+   "cover": "/media/exclusives/287883202.jpg",
+   "streamingOnly": true,
+   "url": "https://music.163.com/#/song?id=2753957634",
+   "stream": {
+    "provider": "YouTube",
+    "id": "jFG959VoT5g",
+    "url": "https://www.youtube.com/watch?v=jFG959VoT5g",
+    "embed": "https://www.youtube.com/embed/jFG959VoT5g?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/song?id=2753957634",
+    "deezer": "https://www.deezer.com/track/3594522782",
+    "youtube": null
+   }
+  },
+  {
+   "id": "nea-193147057-2148397627",
+   "neaSongId": 2148397627,
+   "cid": "nea-2148397627",
+   "name": "Grown-up's Paradise",
+   "displayName": "Grown-up's Paradise",
+   "albumCid": "nea-193147057",
+   "neaAlbumId": 193147057,
+   "album": "Grown-up's Paradise",
+   "artists": [
+    "Mili",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "Mili",
+    "Monster Siren Records"
+   ],
+   "duration": 241680,
+   "cover": "/media/exclusives/193147057.jpg",
+   "streamingOnly": true,
+   "url": "https://music.163.com/#/song?id=2148397627",
+   "stream": {
+    "provider": "YouTube",
+    "id": "N1-DC0Pwcqw",
+    "url": "https://www.youtube.com/watch?v=N1-DC0Pwcqw",
+    "embed": "https://www.youtube.com/embed/N1-DC0Pwcqw?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/song?id=2148397627",
+    "deezer": "https://www.deezer.com/track/2761085781",
+    "youtube": "https://www.youtube.com/watch?v=N1-DC0Pwcqw"
+   }
+  },
+  {
+   "id": "nea-153340389-1990154664",
+   "neaSongId": 1990154664,
+   "cid": "nea-1990154664",
+   "name": "Running In The Dark",
+   "displayName": "Running In The Dark",
+   "albumCid": "nea-153340389",
+   "neaAlbumId": 153340389,
+   "album": "Running In The Dark",
+   "artists": [
+    "MONKEY MAJIK",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "MONKEY MAJIK",
+    "Monster Siren Records"
+   ],
+   "duration": 220533,
+   "cover": "/media/exclusives/153340389.jpg",
+   "streamingOnly": true,
+   "url": "https://music.163.com/#/song?id=1990154664",
+   "stream": {
+    "provider": "YouTube",
+    "id": "OEePhdVLEh8",
+    "url": "https://www.youtube.com/watch?v=OEePhdVLEh8",
+    "embed": "https://www.youtube.com/embed/OEePhdVLEh8?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/song?id=1990154664",
+    "deezer": null,
+    "youtube": null
+   }
+  },
+  {
+   "id": "nea-135110867-1888874634",
+   "neaSongId": 1888874634,
+   "cid": "nea-1888874634",
+   "name": "Proof of being alive",
+   "displayName": "Proof of being alive",
+   "albumCid": "nea-135110867",
+   "neaAlbumId": 135110867,
+   "album": "Proof of being alive",
+   "artists": [
+    "倉木麻衣",
+    "塞壬唱片-MSR"
+   ],
+   "displayArtists": [
+    "Mai Kuraki",
+    "Monster Siren Records"
+   ],
+   "duration": 296500,
+   "cover": "/media/exclusives/135110867.jpg",
+   "streamingOnly": true,
+   "url": "https://music.163.com/#/song?id=1888874634",
+   "stream": {
+    "provider": "YouTube",
+    "id": "L2rlJu6t788",
+    "url": "https://www.youtube.com/watch?v=L2rlJu6t788",
+    "embed": "https://www.youtube.com/embed/L2rlJu6t788?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/song?id=1888874634",
+    "deezer": null,
+    "youtube": "https://www.youtube.com/watch?v=L2rlJu6t788"
+   }
+  },
+  {
+   "id": "nea-126550370-1840309229",
+   "neaSongId": 1840309229,
+   "cid": "nea-1840309229",
+   "name": "INFECTED",
+   "displayName": "INFECTED",
+   "albumCid": "nea-126550370",
+   "neaAlbumId": 126550370,
+   "album": "INFECTED",
+   "artists": [
+    "STARSET"
+   ],
+   "displayArtists": [
+    "STARSET"
+   ],
+   "duration": 189746,
+   "cover": "/media/exclusives/126550370.jpg",
+   "streamingOnly": true,
+   "url": "https://music.163.com/#/song?id=1840309229",
+   "stream": {
+    "provider": "YouTube",
+    "id": "pggN6f4h4So",
+    "url": "https://www.youtube.com/watch?v=pggN6f4h4So",
+    "embed": "https://www.youtube.com/embed/pggN6f4h4So?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+   },
+   "links": {
+    "netease": "https://music.163.com/#/song?id=1840309229",
+    "deezer": "https://www.deezer.com/track/1474495032",
+    "youtube": null
+   }
+  }
+ ]
+}

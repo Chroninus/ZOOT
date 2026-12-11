@@ -1,0 +1,323 @@
+/* Unified frameless desktop shell: one title bar, two side-by-side panels. */
+
+:root {
+  --ms-shell-np-w: 320px;
+  --ms-shell-bar-h: 32px;
+  --ms-shell-bg: #05080c;
+  --ms-shell-bar-bg: #09090b;
+  --ms-shell-fg: #d7d7d7;
+  --ms-shell-line: rgba(255, 255, 255, 0.08);
+  --ms-shell-ease: cubic-bezier(0.22, 0.75, 0.25, 1);
+}
+
+@keyframes ms-shell-boot {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ms-shell-slide-left {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ms-shell-slide-right {
+  from { opacity: 0; transform: translateX(6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ms-shell-slide-down {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html.ms-shell,
+html.ms-shell body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ms-shell-bg);
+}
+
+html.ms-shell body {
+  color: var(--ms-shell-fg);
+  font-family: "Sans-Regular", "SourceHanSansCN-Regular", "Microsoft YaHei", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: ms-shell-boot 0.3s ease-out backwards;
+}
+
+.ms-shell-root {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* One title bar spans both panels. The left section lines up exactly with
+   the sidebar divider so the collapse control sits where the panels meet. */
+.ms-shell-bar {
+  display: flex;
+  flex: 0 0 var(--ms-shell-bar-h);
+  align-items: stretch;
+  box-sizing: border-box;
+  height: var(--ms-shell-bar-h);
+  color: var(--ms-shell-fg);
+  background: var(--ms-shell-bar-bg);
+  cursor: move;
+}
+
+.ms-shell-bar-left {
+  display: flex;
+  flex: 0 0 var(--ms-shell-np-w);
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: var(--ms-shell-np-w);
+  padding-left: 14px;
+  animation: ms-shell-slide-left 0.34s var(--ms-shell-ease) 0.02s backwards;
+}
+
+.ms-shell-np-label {
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  color: #e4e4e4;
+  pointer-events: none;
+}
+
+.ms-shell-np-actions {
+  display: flex;
+  align-self: stretch;
+}
+
+.ms-shell-np-actions .ms-shell-btn {
+  width: 34px;
+}
+
+.ms-shell-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: #b8b8b8;
+  background: transparent;
+  border: 0;
+  outline: none;
+  cursor: default;
+  transition: color 0.12s ease, background-color 0.12s ease, transform 0.12s ease;
+}
+
+.ms-shell-toggle:active {
+  transform: translateY(1px);
+}
+
+.ms-shell-toggle svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.ms-shell-toggle:hover {
+  color: #f6f6f6;
+  background: rgba(235, 235, 235, 0.12);
+}
+
+.ms-shell-bar-main {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  /* Match the site header's left inset so the MSR title sits directly above
+     the Monster Siren home mark in the right panel. */
+  padding-left: 86px;
+  pointer-events: none;
+  animation: ms-shell-slide-down 0.34s var(--ms-shell-ease) 0.06s backwards;
+}
+
+.ms-shell-brand {
+  color: #e4e4e4;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+}
+
+.ms-shell-badge {
+  color: rgba(235, 235, 235, 0.55);
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+.ms-shell-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-self: stretch;
+  margin-left: auto;
+  animation: ms-shell-slide-right 0.34s var(--ms-shell-ease) 0.1s backwards;
+}
+
+.ms-shell-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: #b8b8b8;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  cursor: default;
+  transition: background-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+}
+
+.ms-shell-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.ms-shell-btn:hover {
+  color: #f6f6f6;
+  background: rgba(235, 235, 235, 0.12);
+}
+
+.ms-shell-btn:active {
+  background: rgba(235, 235, 235, 0.2);
+  transform: translateY(1px);
+}
+
+.ms-shell-btn:focus-visible,
+.ms-shell-toggle:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(235, 235, 235, 0.55);
+}
+
+.ms-shell-pin.is-active,
+.ms-shell-mini.is-active {
+  color: var(--ms-accent, #dedede);
+  background: rgba(235, 235, 235, 0.12);
+}
+
+.ms-shell-close:hover {
+  color: #ffffff;
+  background: #c42b1c;
+}
+
+.ms-shell-close:active {
+  background: #a3261a;
+}
+
+/* Compact states (right panel collapsed or mini mode) shrink the window to
+   the sidebar width, so the full OS control cluster would be off-screen.
+   They get a close button beside pin/restore in the 320px title bar. */
+.ms-shell-mini-close {
+  display: none;
+}
+
+html.ms-shell.is-collapsed .ms-shell-mini-close,
+html.ms-shell.is-mini .ms-shell-mini-close {
+  display: flex;
+}
+
+html.ms-shell.is-collapsed .ms-shell-controls,
+html.ms-shell.is-mini .ms-shell-controls {
+  display: none;
+}
+
+/* The two views stay completely intact inside their own frames. */
+.ms-shell-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ms-shell-panel {
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ms-shell-np {
+  flex: 0 0 var(--ms-shell-np-w);
+  width: var(--ms-shell-np-w);
+  border-right: 1px solid var(--ms-shell-line);
+  box-sizing: border-box;
+}
+
+.ms-shell-main {
+  flex: 1 1 auto;
+  width: calc(100% - var(--ms-shell-np-w));
+  opacity: 1;
+  transform: translateX(0);
+  transition: width 0.26s var(--ms-shell-ease), flex-basis 0.26s var(--ms-shell-ease),
+    opacity 0.2s ease, transform 0.26s var(--ms-shell-ease);
+}
+
+.ms-shell-panel iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--ms-shell-bg);
+  animation: ms-shell-boot 0.34s ease-out 0.05s backwards;
+}
+
+/* Collapsed: the main view shrinks away but its iframe stays alive, so audio
+   and play/pause state are never interrupted. */
+html.ms-shell.is-collapsed .ms-shell-main {
+  flex: 0 0 0;
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translateX(12px);
+}
+
+/* Mini Now Playing: the shared bar and the Now Playing iframe stay alive,
+   but the MSR panel and its lower lyrics/track-list pane are hidden. */
+html.ms-shell.is-mini .ms-shell-bar-main,
+html.ms-shell.is-mini .ms-shell-toggle {
+  display: none;
+}
+
+html.ms-shell.is-mini .ms-shell-bar-left,
+html.ms-shell.is-mini .ms-shell-np {
+  flex-basis: 100%;
+  width: 100%;
+}
+
+html.ms-shell.is-mini .ms-shell-np {
+  border-right-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ms-shell *,
+  html.ms-shell *::before,
+  html.ms-shell *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

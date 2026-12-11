@@ -1,0 +1,151 @@
+{
+ "note": "Released on Monster Siren Records' streaming catalog but not published on monster-siren.hypergryph.com. Deezer supplies 30-second previews; YouTube plays the full track where the label's upload is available in this region. No local FLAC download is provided.",
+ "deezerArtist": "https://www.deezer.com/artist/263009291",
+ "tracks": [
+  {
+   "id": "4366001471",
+   "name": "Когда душе твоей больно",
+   "album": "Когда душе твоей больно",
+   "artists": [
+    "Ploho, Monster Siren Records"
+   ],
+   "duration": 254793,
+   "neaUrl": "https://music.163.com/#/song?id=3452398984",
+   "neaSongId": 3452398984,
+   "streamingOnly": true,
+   "cover": "/media/exclusives/405374207.jpg",
+   "preview": "/media/deezer/4366001471.preview",
+   "source": "Deezer",
+   "url": "https://www.deezer.com/track/4366001471",
+   "youtube": {
+    "id": "VpVXFUzXQZY",
+    "url": "https://www.youtube.com/watch?v=VpVXFUzXQZY",
+    "embed": "https://www.youtube.com/embed/VpVXFUzXQZY?autoplay=1&rel=0"
+   },
+   "neaAlbumId": 405374207,
+   "neaAlbumUrl": "https://music.163.com/#/album?id=405374207"
+  },
+  {
+   "id": "3963665861",
+   "name": "With You Around (手游《明日方舟》印象曲)",
+   "album": "With You Around (手游《明日方舟》印象曲)",
+   "artists": [
+    "BANKS, Monster Siren Records"
+   ],
+   "duration": 233218,
+   "neaUrl": "https://music.163.com/#/song?id=3373534451",
+   "neaSongId": 3373534451,
+   "streamingOnly": true,
+   "cover": "/media/exclusives/372489965.jpg",
+   "preview": "/media/deezer/3963665861.preview",
+   "source": "Deezer",
+   "url": "https://www.deezer.com/track/3963665861",
+   "youtube": null,
+   "neaAlbumId": 372489965,
+   "neaAlbumUrl": "https://music.163.com/#/album?id=372489965"
+  },
+  {
+   "id": "3594522782",
+   "name": "When We Were the Most Beautiful",
+   "album": "When We Were the Most Beautiful",
+   "artists": [
+    "Ai Higuchi, Monster Siren Records"
+   ],
+   "duration": 342562,
+   "neaUrl": "https://music.163.com/#/song?id=2753957634",
+   "neaSongId": 2753957634,
+   "streamingOnly": true,
+   "cover": "/media/exclusives/287883202.jpg",
+   "preview": "/media/deezer/3594522782.preview",
+   "source": "Deezer",
+   "url": "https://www.deezer.com/track/3594522782",
+   "youtube": null,
+   "neaAlbumId": 287883202,
+   "neaAlbumUrl": "https://music.163.com/#/album?id=287883202"
+  },
+  {
+   "id": "2761085781",
+   "name": "Grown-up's Paradise",
+   "album": "Grown-up's Paradise",
+   "artists": [
+    "Mili, Monster Siren Records"
+   ],
+   "duration": 241680,
+   "neaUrl": "https://music.163.com/#/song?id=2148397627",
+   "neaSongId": 2148397627,
+   "streamingOnly": true,
+   "cover": "/media/exclusives/193147057.jpg",
+   "preview": "/media/deezer/2761085781.preview",
+   "source": "Deezer",
+   "url": "https://www.deezer.com/track/2761085781",
+   "youtube": {
+    "id": "N1-DC0Pwcqw",
+    "url": "https://www.youtube.com/watch?v=N1-DC0Pwcqw",
+    "embed": "https://www.youtube.com/embed/N1-DC0Pwcqw?autoplay=1&rel=0"
+   },
+   "neaAlbumId": 193147057,
+   "neaAlbumUrl": "https://music.163.com/#/album?id=193147057"
+  },
+  {
+   "id": "nea-1990154664",
+   "name": "Running In The Dark",
+   "album": "Running In The Dark【手游《明日方舟》印象曲】",
+   "artists": [
+    "MONKEY MAJIK, Monster Siren Records"
+   ],
+   "duration": 220533,
+   "neaUrl": "https://music.163.com/#/song?id=1990154664",
+   "neaSongId": 1990154664,
+   "streamingOnly": true,
+   "cover": "/media/exclusives/153340389.jpg",
+   "preview": null,
+   "source": "NetEase",
+   "url": "https://music.163.com/#/song?id=1990154664",
+   "youtube": null,
+   "neaAlbumId": 153340389,
+   "neaAlbumUrl": "https://music.163.com/#/album?id=153340389"
+  },
+  {
+   "id": "yt-L2rlJu6t788",
+   "name": "Proof of being alive",
+   "album": "Proof of being alive",
+   "artists": [
+    "Mai Kuraki, Monster Siren Records"
+   ],
+   "duration": 296500,
+   "neaUrl": "https://music.163.com/#/song?id=1888874634",
+   "neaSongId": 1888874634,
+   "streamingOnly": true,
+   "cover": "/media/exclusives/135110867.jpg",
+   "preview": null,
+   "source": "YouTube",
+   "url": "https://www.youtube.com/watch?v=L2rlJu6t788",
+   "youtube": {
+    "id": "L2rlJu6t788",
+    "url": "https://www.youtube.com/watch?v=L2rlJu6t788",
+    "embed": "https://www.youtube.com/embed/L2rlJu6t788?autoplay=1&rel=0"
+   },
+   "neaAlbumId": 135110867,
+   "neaAlbumUrl": "https://music.163.com/#/album?id=135110867"
+  },
+  {
+   "id": "1474495032",
+   "name": "INFECTED",
+   "album": "INFECTED",
+   "artists": [
+    "STARSET"
+   ],
+   "duration": 189746,
+   "neaUrl": "https://music.163.com/#/song?id=1840309229",
+   "neaSongId": 1840309229,
+   "streamingOnly": true,
+   "cover": "/media/exclusives/126550370.jpg",
+   "preview": "/media/deezer/1474495032.preview",
+   "source": "Deezer",
+   "url": "https://www.deezer.com/track/1474495032",
+   "youtube": null,
+   "neaAlbumId": 126550370,
+   "neaAlbumUrl": "https://music.163.com/#/album?id=126550370"
+  }
+ ]
+}

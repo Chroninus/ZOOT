@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZOOT · Rhodes Island Archive</title>
+  <link rel="stylesheet" href="/app.css?v=36">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">Z</div>
+        <div class="brand-text">
+          <h1>ZOOT</h1>
+          <p>Arknights Archive</p>
+        </div>
+      </div>
+
+      <nav class="tabs" id="tabBar" aria-label="Main navigation">
+        <button class="tab active" data-tab="operators">
+          <span>Operators</span>
+          <em class="tab-count" id="tabCount-operators">—</em>
+        </button>
+        <button class="tab" data-tab="art">
+          <span>Artwork</span>
+          <em class="tab-count" id="tabCount-art">—</em>
+        </button>
+        <button class="tab" data-tab="music">
+          <span>Music &amp; Events</span>
+          <em class="tab-count" id="tabCount-music">—</em>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <div class="segmented lang-switch" id="globalLangSwitch" title="Display language">
+          <button type="button" data-global-lang="en" class="active">EN</button>
+          <button type="button" data-global-lang="zh">中文</button>
+        </div>
+        <button class="sys-pill" id="huBtn" title="System Diagnostics &amp; Android Hot-Update Manager">
+          <i class="sys-dot" id="sysDot"></i>
+          <span id="sysLabel">Connecting…</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="setup-banner hidden" id="setupBanner">
+      <div>
+        <strong>Game client or Android AssetBundle folder not found</strong>
+        <span>Enter an Android <code>assets\AB\Android</code> path, unpacked APK root, <code>.apk</code> file, or Windows <code>Arknights</code> folder.</span>
+      </div>
+      <div class="setup-row">
+        <input id="setupPath" placeholder="D:\A9GameDatacn\Arknights_Android\assets\AB\Android">
+        <button class="btn primary" id="setupBtn">Save &amp; Scan</button>
+      </div>
+    </div>
+
+    <main>
+      <!-- ============================ OPERATORS ============================ -->
+      <section class="view active" id="view-operators">
+        <div class="filter-bar op-filter-bar">
+          <div class="filter-row">
+            <div class="segmented" id="opViewMode" title="Switch between Operator Roster and Patch Release Timeline">
+              <button type="button" class="active" data-opmode="roster">Roster</button>
+              <button type="button" data-opmode="patches">Patches</button>
+            </div>
+            <input type="search" id="opSearch" class="search" placeholder="Search operator, codename, skill, artist…">
+            <select id="opSubProf" class="select op-subprof-select" title="Filter by Sub-class">
+              <option value="">All Sub-classes</option>
+            </select>
+            <select id="opFaction" class="select" title="Filter by Faction">
+              <option value="">All Factions</option>
+            </select>
+            <select id="opSort" class="select" title="Sort order">
+              <option value="release">Release (Newest)</option>
+              <option value="releaseAsc">Release (Oldest)</option>
+              <option value="rarity">Rarity (6★ → 1★)</option>
+              <option value="name">Name (A → Z)</option>
+            </select>
+            <label class="toggle-pill" id="opHideModeWrap" title="Hide Integrated Strategies / non-obtainable mode operators">
+              <input type="checkbox" id="opHideMode" checked>
+              <span>Obtainable only</span>
+            </label>
+            <button type="button" class="btn ghost small hidden" id="opResetBtn">Reset</button>
+          </div>
+          <div class="filter-row sub" id="opSubFilterRow">
+            <div class="chips class-chips" id="opProfessions"></div>
+            <div class="divider-v"></div>
+            <div class="chips rarity-chips" id="opRarities"></div>
+            <div class="divider-v"></div>
+            <div class="chips pos-chips" id="opPositions">
+              <button type="button" class="chip active" data-pos="">All Pos</button>
+              <button type="button" class="chip" data-pos="MELEE">Melee</button>
+              <button type="button" class="chip" data-pos="RANGED">Ranged</button>
+            </div>
+            <span class="result-inline" id="opMeta"></span>
+          </div>
+        </div>
+
+        <div class="operator-layout" id="opLayout">
+          <div class="grid-wrap">
+            <div class="op-grid" id="opGrid"></div>
+            <div class="empty-state hidden" id="opEmpty">No operators match the active filters.</div>
+          </div>
+          <aside class="detail-panel" id="opDetail"></aside>
+        </div>
+      </section>
+
+      <!-- ============================== ART ============================== -->
+      <section class="view" id="view-art">
+        <div class="filter-bar art-filter-bar">
+          <div class="filter-row">
+            <div class="segmented" id="artSections">
+              <button type="button" class="active" data-section="all">All</button>
+              <button type="button" data-section="base">Base</button>
+              <button type="button" data-section="e2">Elite 2</button>
+              <button type="button" data-section="skins">Skins</button>
+              <button type="button" data-section="l2d">Live2D</button>
+              <button type="button" data-section="chibi">Chibi / Spine</button>
+              <button type="button" data-section="cg">Event CG</button>
+            </div>
+
+            <input type="search" id="artSearch" class="search" placeholder="Search operator, skin, artist, event…">
+
+            <select id="artBrandFilter" class="select hidden" title="Filter by Outfit Brand Series">
+              <option value="">All Outfit Brands</option>
+            </select>
+
+            <select id="artCgGroupFilter" class="select hidden" title="Filter by Story / Event">
+              <option value="">All Story Events</option>
+            </select>
+
+            <select id="artSort" class="select">
+              <option value="date">Newest first</option>
+              <option value="dateAsc">Oldest first</option>
+              <option value="name">Operator / Title</option>
+              <option value="artist">Illustrator (A → Z)</option>
+              <option value="rarity">Rarity (6★ → 1★)</option>
+            </select>
+
+            <div class="segmented size-switch" id="artSizeSwitch" title="Gallery card size">
+              <button type="button" data-size="sm">S</button>
+              <button type="button" data-size="md" class="active">M</button>
+              <button type="button" data-size="lg">L</button>
+            </div>
+
+            <button type="button" class="btn ghost small hidden" id="artResetBtn">Reset</button>
+            <span class="result-inline" id="artMeta"></span>
+          </div>
+        </div>
+
+        <div class="art-grid size-md" id="artGrid"></div>
+        <div class="empty-state hidden" id="artEmpty">No matching artwork found.</div>
+        <div class="sentinel" id="artSentinel"></div>
+      </section>
+
+      <!-- ============================= MUSIC ============================= -->
+      <section class="view" id="view-music">
+        <div class="music-workspace">
+          <!-- Left Master Navigator -->
+          <aside class="music-sidebar">
+            <div class="music-sb-top">
+              <input type="search" id="musicEventSearch" class="search full" placeholder="Filter events / chapters…">
+              <div class="chips compact" id="musicCats">
+                <button type="button" class="chip active" data-mcat="">All</button>
+                <button type="button" class="chip" data-mcat="main">Main</button>
+                <button type="button" class="chip" data-mcat="sidestory">Side</button>
+                <button type="button" class="chip" data-mcat="ministory">Mini</button>
+                <button type="button" class="chip" data-mcat="roguelike">IS / RA</button>
+                <button type="button" class="chip" data-mcat="cc">CC</button>
+                <button type="button" class="chip" data-mcat="festival">Special</button>
+                <button type="button" class="chip" data-mcat="system">System</button>
+              </div>
+              <div class="year-strip" id="musicYears"></div>
+            </div>
+            <div class="music-group-nav" id="musicGroupNav"></div>
+          </aside>
+
+          <!-- Right Detail Pane -->
+          <div class="music-detail">
+            <div class="music-detail-toolbar">
+              <div class="segmented" id="musicModeSwitch" title="Switch between Event OST Albums and Full Event Timeline">
+                <button type="button" class="active" data-mmode="albums">Event OST</button>
+                <button type="button" data-mmode="timeline">All Events</button>
+              </div>
+              <input type="search" id="musicSearch" class="search" placeholder="Search across all 612 tracks or events…">
+              <select id="musicRoleFilter" class="select">
+                <option value="">All Track Roles</option>
+                <option value="Boss">Boss Themes</option>
+                <option value="Battle">Battle BGM</option>
+                <option value="Story">Story / AVG</option>
+                <option value="Menu">Lobby / Menu</option>
+              </select>
+              <select id="musicSort" class="select">
+                <option value="date">Newest events</option>
+                <option value="dateAsc">Oldest events</option>
+                <option value="event">Event (A → Z)</option>
+                <option value="name">Track (A → Z)</option>
+              </select>
+              <span class="result-inline" id="musicMeta"></span>
+            </div>
+
+            <div class="music-stage" id="musicList"></div>
+            <div class="empty-state hidden" id="musicEmpty">No matching items found.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Art Lightbox with Zoom/Pan -->
+  <div class="lightbox hidden" id="lightbox">
+    <div class="lb-topbar">
+      <div class="lb-zoom-controls">
+        <button type="button" class="btn ghost small" id="lbZoomOut" title="Zoom out">−</button>
+        <button type="button" class="btn ghost small" id="lbZoomReset" title="Reset zoom &amp; pan">100%</button>
+        <button type="button" class="btn ghost small" id="lbZoomIn" title="Zoom in">+</button>
+      </div>
+      <button class="lb-close" id="lbClose" aria-label="Close (Esc)" title="Close (Esc)">×</button>
+    </div>
+
+    <div class="lb-stage bg-slate" id="lbStage">
+      <div class="lb-loading" id="lbLoading">Loading full-resolution artwork…</div>
+      <img id="lbImage" alt="" draggable="false">
+      <button class="lb-nav prev" id="lbPrev" aria-label="Previous artwork" title="Previous (←)">‹</button>
+      <button class="lb-nav next" id="lbNext" aria-label="Next artwork" title="Next (→)">›</button>
+    </div>
+
+    <div class="lb-info">
+      <div class="lb-meta-text">
+        <h3 id="lbTitle"></h3>
+        <p id="lbSub"></p>
+      </div>
+      <div class="lb-actions">
+        <button type="button" class="btn primary hidden" id="lbPlayL2d">✦ Play Live2D</button>
+        <button type="button" class="btn ghost hidden" id="lbOpenOp">Operator Profile →</button>
+        <button type="button" class="btn ghost" id="lbCopyBtn">Copy Image</button>
+        <a class="btn primary" id="lbDownload" download>Download PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Bottom Music Player -->
+  <div class="player hidden" id="playerBar">
+    <div class="player-title">
+      <span class="eq" id="playerEq"><i></i><i></i><i></i></span>
+      <div>
+        <strong id="playerName">—</strong>
+        <small id="playerSub"></small>
+      </div>
+    </div>
+    <audio id="playerAudio" controls preload="none"></audio>
+    <div class="player-btns">
+      <button class="btn ghost small" id="playerPrev" title="Previous track">‹ Prev</button>
+      <button class="btn ghost small" id="playerNext" title="Next track">Next ›</button>
+      <a class="btn ghost small" id="playerDownload" download>FLAC ↓</a>
+      <button class="btn ghost small" id="playerClose" title="Close player">×</button>
+    </div>
+  </div>
+
+  <!-- Spine 3.8 Chibi Assembler & Animation Viewer Modal -->
+  <div class="spine-modal hidden" id="spineModal" role="dialog" aria-modal="true" aria-labelledby="spineTitle">
+    <div class="spine-dialog">
+      <div class="spine-head">
+        <div class="spine-head-left">
+          <h3 id="spineTitle">Chibi Spine</h3>
+          <span class="spine-meta-pill" id="spinePartsMeta">—</span>
+        </div>
+        <div class="spine-head-actions">
+          <select id="spineModelSelect" class="select" title="Switch Spine Model (Battle Front / Back / RIIC Base / Skin)"></select>
+          <div class="segmented" id="spineViewMode" title="Switch between assembled Spine animation and raw chibi sprite sheet">
+            <button type="button" class="active" data-sview="spine">Assembled Spine</button>
+            <button type="button" data-sview="sheet">Sprite Parts</button>
+          </div>
+          <button type="button" class="btn ghost small" id="spineOpenOp">Operator →</button>
+          <button type="button" class="btn ghost small" id="spineCloseBtn">Close ×</button>
+        </div>
+      </div>
+
+      <div class="spine-body">
+        <div class="spine-stage bg-checker" id="spineStage">
+          <canvas id="spineCanvas"></canvas>
+          <img id="spineSheetImg" class="spine-sheet-img hidden" alt="">
+          <div class="spine-overlay hidden" id="spineOverlay">Loading Spine data…</div>
+          <div class="spine-stage-bar">
+            <div class="spine-bg-swatches" id="spineBgSwatches">
+              <button type="button" class="chip active" data-sbg="checker">Checker</button>
+              <button type="button" class="chip" data-sbg="dark">Dark</button>
+              <button type="button" class="chip" data-sbg="green">Green</button>
+            </div>
+            <div class="spine-cam-controls">
+              <button type="button" class="btn ghost small" id="spineFlipBtn" title="Flip horizontal">⇄ Flip</button>
+              <button type="button" class="btn ghost small" id="spineZoomOut" title="Zoom out">−</button>
+              <button type="button" class="btn ghost small" id="spineZoomReset" title="Reset view">100%</button>
+              <button type="button" class="btn ghost small" id="spineZoomIn" title="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="spine-sidebar">
+          <div class="spine-ctrl-box">
+            <div class="spine-ctrl-row">
+              <button type="button" class="btn primary small" id="spinePlayPauseBtn">⏸ Pause</button>
+              <label class="toggle-pill small">
+                <input type="checkbox" id="spineLoopToggle" checked>
+                <span>Loop</span>
+              </label>
+            </div>
+            <div class="spine-speed-row">
+              <span>Speed</span>
+              <input type="range" id="spineSpeedRange" min="0.25" max="2" step="0.05" value="1">
+              <code id="spineSpeedVal">1.00x</code>
+            </div>
+          </div>
+          <div class="spine-anim-head">
+            <span>Animations</span>
+            <em id="spineAnimCount">0</em>
+          </div>
+          <div class="spine-anim-list" id="spineAnimList"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- System Diagnostics & Hot-Update Manager Modal -->
+  <div class="hu-modal hidden" id="huModal" role="dialog" aria-modal="true" aria-labelledby="huTitle">
+    <div class="hu-dialog">
+      <div class="hu-head">
+        <div>
+          <p class="eyebrow">System Diagnostics &amp; Emulator-Free CDN Sync</p>
+          <h3 id="huTitle">ZOOT Environment &amp; Android Hot-Update</h3>
+        </div>
+        <div class="hu-head-actions">
+          <button class="btn ghost small" id="refreshBtn" title="Re-download community operator &amp; event tables">Refresh Game Data</button>
+          <button class="btn ghost small" id="huCheckBtn">Check CDN</button>
+          <button class="btn ghost small" id="huCloseBtn">Close ×</button>
+        </div>
+      </div>
+
+      <div class="sys-grid" id="sysDiagGrid"></div>
+
+      <div class="hu-meta" id="huMeta">Loading hot-update configuration…</div>
+
+      <div class="hu-controls">
+        <label class="hu-toggle">
+          <input type="checkbox" id="huOnDemandToggle" checked>
+          <span><strong>On-Demand CDN Auto-Fetch</strong> — automatically download missing Splash Art, Skins, CGs, and BGM tracks on first view/play</span>
+        </label>
+        <label class="hu-toggle">
+          <input type="checkbox" id="huCleanStaleToggle">
+          <span>Clean stale old-hash <code>.ab</code> files after batch sync</span>
+        </label>
+      </div>
+
+      <div class="hu-progress hidden" id="huProgressBox">
+        <div class="hu-progress-top">
+          <strong id="huProgressPhase">Syncing…</strong>
+          <span id="huProgressStats">0 / 0</span>
+          <button class="btn ghost small" id="huCancelBtn">Cancel</button>
+        </div>
+        <div class="hu-bar"><div class="hu-bar-fill" id="huProgressFill"></div></div>
+        <div class="hu-progress-file" id="huProgressFile"></div>
+      </div>
+
+      <div class="hu-profiles" id="huProfiles"></div>
+
+      <div class="hu-foot-actions">
+        <span class="dim-note">Client folder can also be changed below if needed:</span>
+        <div class="hu-path-row">
+          <input id="huPathInput" placeholder="D:\A9GameDatacn\Arknights_Android\assets\AB\Android">
+          <button type="button" class="btn ghost small" id="huPathSaveBtn">Update Path</button>
+          <button type="button" class="btn ghost small" id="clearArtCacheBtn">Clear Art Cache</button>
+          <button type="button" class="btn ghost small" id="clearMusicCacheBtn">Clear FLAC Cache</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/app.js?v=36"></script>
+</body>
+</html>

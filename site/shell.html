@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" class="ms-shell">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monster Siren</title>
+  <link rel="stylesheet" href="/styles/custom.css?v=__V__">
+  <link rel="stylesheet" href="/styles/shell.css?v=__V__">
+</head>
+<body data-ms-window="shell">
+  <div class="ms-shell-root">
+    <header class="ms-shell-bar pywebview-drag-region" role="toolbar" aria-label="Window controls">
+      <div class="ms-shell-bar-left">
+        <span class="ms-shell-np-label">NOW PLAYING</span>
+        <div class="ms-shell-np-actions">
+          <button id="ms-shell-pin" class="ms-shell-btn ms-shell-pin" type="button" title="Pin now playing" aria-label="Pin now playing">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.4v2.3M3 4h6l-1 2 1.4 1.5H2.6L4 6 3 4zM6 7.5V11"/></svg>
+          </button>
+          <button id="ms-shell-mini" class="ms-shell-btn ms-shell-mini" type="button" title="Minimize Now Playing" aria-label="Minimize Now Playing">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.2" y="2.4" width="7.6" height="7.2" rx="0.7"/><path d="M2.2 7.4h7.6"/></svg>
+          </button>
+          <button id="ms-shell-mini-close" class="ms-shell-btn ms-shell-close ms-shell-mini-close" type="button" title="Close" aria-label="Close">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.7 2.7l6.6 6.6M9.3 2.7l-6.6 6.6"/></svg>
+          </button>
+          <button id="ms-shell-toggle" class="ms-shell-toggle" type="button" title="Collapse Monster Siren" aria-label="Collapse Monster Siren">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.2 2.8L4.9 6l3.3 3.2M5.6 2.8L2.3 6l3.3 3.2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ms-shell-bar-main">
+        <span class="ms-shell-brand">MONSTER SIREN</span>
+        <span class="ms-shell-badge">LOCAL</span>
+      </div>
+
+      <div class="ms-shell-controls">
+        <button id="ms-shell-min" class="ms-shell-btn" type="button" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.75 6.5h6.5"/></svg>
+        </button>
+        <button id="ms-shell-max" class="ms-shell-btn" type="button" title="Maximize" aria-label="Maximize">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.6" y="2.6" width="6.8" height="6.8" rx="0.6"/></svg>
+        </button>
+        <button id="ms-shell-close" class="ms-shell-btn ms-shell-close" type="button" title="Close" aria-label="Close">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.7 2.7l6.6 6.6M9.3 2.7l-6.6 6.6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="ms-shell-body">
+      <section class="ms-shell-panel ms-shell-np" aria-label="Now Playing">
+        <iframe id="ms-np-frame" src="/nowplaying?embedded=1" title="Now Playing"></iframe>
+      </section>
+      <section class="ms-shell-panel ms-shell-main" id="ms-main-panel" aria-label="Monster Siren">
+        <iframe id="ms-main-frame" src="/?embedded=1" title="Monster Siren"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script src="/scripts/shell.js?v=__V__" defer></script>
+</body>
+</html>

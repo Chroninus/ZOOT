@@ -22,7 +22,7 @@ SOURCE_ROOT = Path(__file__).resolve().parent
 if str(SOURCE_ROOT) not in sys.path:
     sys.path.insert(0, str(SOURCE_ROOT))
 
-from zoot_paths import APP_ROOT  # noqa: E402
+from zoot_paths import APP_ROOT, RESOURCE_ROOT  # noqa: E402
 
 # A frozen build keeps logs, cache and the webview profile next to the exe.
 ROOT = APP_ROOT
@@ -32,6 +32,7 @@ HOST = "127.0.0.1"
 DEFAULT_PORT = 8791
 PORT_SPAN = 40
 LOG_FILE = ROOT / "data" / "arknights_native.log"
+ICON_FILE = RESOURCE_ROOT / "assets" / "zoot.ico"
 
 logger = logging.getLogger("arknights.native")
 
@@ -122,6 +123,13 @@ def run() -> int:
 
     import webview
 
+    try:
+        import ctypes
+
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("ZOOT.Arknights.Archive")
+    except Exception:
+        pass
+
     webview.settings["ALLOW_DOWNLOADS"] = True
 
     server, server_thread, port = start_server()
@@ -132,15 +140,17 @@ def run() -> int:
         width=1480,
         height=920,
         min_size=(980, 640),
-        background_color="#0c0e12",
+        background_color="#0e1117",
         confirm_close=False,
     )
 
+    icon = str(ICON_FILE) if ICON_FILE.is_file() else None
     try:
         webview.start(
             debug=bool(os.environ.get("ARKNIGHTS_DEBUG")),
             private_mode=False,
             storage_path=str(ROOT / "data" / "webview_arknights"),
+            icon=icon,
         )
     finally:
         server.should_exit = True
